@@ -1,0 +1,231 @@
+{
+  "tag": "opt3_vesin_dedup",
+  "vesin_build_cuda": [
+    {
+      "nloc": 192,
+      "rep": [
+        1,
+        1,
+        1
+      ],
+      "raw_ghost_edges": 12294,
+      "upstream_nall": 12486,
+      "actual_nghost": 1505,
+      "actual_nall": 1697,
+      "ghost_reduction_x": 8.17,
+      "nall_reduction_x": 7.36,
+      "build_median_ms": 3.3842,
+      "peak_mem_mb": 3.91
+    },
+    {
+      "nloc": 1536,
+      "rep": [
+        2,
+        2,
+        2
+      ],
+      "raw_ghost_edges": 60274,
+      "upstream_nall": 61810,
+      "actual_nghost": 4703,
+      "actual_nall": 6239,
+      "ghost_reduction_x": 12.82,
+      "nall_reduction_x": 9.91,
+      "build_median_ms": 3.8974,
+      "peak_mem_mb": 31.24
+    },
+    {
+      "nloc": 5184,
+      "rep": [
+        3,
+        3,
+        3
+      ],
+      "raw_ghost_edges": 144508,
+      "upstream_nall": 149692,
+      "actual_nghost": 9598,
+      "actual_nall": 14782,
+      "ghost_reduction_x": 15.06,
+      "nall_reduction_x": 10.13,
+      "build_median_ms": 4.7498,
+      "peak_mem_mb": 96.69
+    },
+    {
+      "nloc": 12288,
+      "rep": [
+        4,
+        4,
+        4
+      ],
+      "raw_ghost_edges": 265082,
+      "upstream_nall": 277370,
+      "actual_nghost": 16195,
+      "actual_nall": 28483,
+      "ghost_reduction_x": 16.37,
+      "nall_reduction_x": 9.74,
+      "build_median_ms": 7.869,
+      "peak_mem_mb": 224.83
+    },
+    {
+      "nloc": 24000,
+      "rep": [
+        5,
+        5,
+        5
+      ],
+      "raw_ghost_edges": 421996,
+      "upstream_nall": 445996,
+      "actual_nghost": 24494,
+      "actual_nall": 48494,
+      "ghost_reduction_x": 17.23,
+      "nall_reduction_x": 9.2,
+      "build_median_ms": 15.5826,
+      "peak_mem_mb": 430.62
+    }
+  ],
+  "pt_expt_fp32_comp_orig": [
+    {
+      "tag": "pt_expt_comp_orig",
+      "nloc": 192,
+      "median_ms": 12.3106,
+      "us_per_atom": 64.118,
+      "katom_step_s": 15.6,
+      "peak_vram_mb": 116.26,
+      "energy_per_atom": -155.9545354,
+      "force_l2": 6.537648
+    },
+    {
+      "tag": "pt_expt_comp_orig",
+      "nloc": 1536,
+      "median_ms": 23.8107,
+      "us_per_atom": 15.5018,
+      "katom_step_s": 64.51,
+      "peak_vram_mb": 771.57,
+      "energy_per_atom": -155.95453539,
+      "force_l2": 18.491271
+    },
+    {
+      "tag": "pt_expt_comp_orig",
+      "nloc": 5184,
+      "median_ms": 66.0357,
+      "us_per_atom": 12.7384,
+      "katom_step_s": 78.5,
+      "peak_vram_mb": 2545.49,
+      "energy_per_atom": -155.95453539,
+      "force_l2": 33.970608
+    },
+    {
+      "tag": "pt_expt_comp_orig",
+      "nloc": 12288,
+      "median_ms": 349.524,
+      "us_per_atom": 28.4443,
+      "katom_step_s": 35.16,
+      "peak_vram_mb": 6000.1,
+      "energy_per_atom": -155.95453537,
+      "force_l2": 52.301222
+    },
+    {
+      "tag": "pt_expt_comp_orig",
+      "nloc": 24000,
+      "error": "The callable still throws an out-of-memory (OOM) error even when batch size is 1!"
+    }
+  ],
+  "pt_expt_fp32_comp_opt1": [
+    {
+      "tag": "pt_expt_comp_opt1",
+      "nloc": 192,
+      "median_ms": 11.9516,
+      "us_per_atom": 62.2482,
+      "katom_step_s": 16.06,
+      "peak_vram_mb": 117.25,
+      "energy_per_atom": -155.9545354,
+      "force_l2": 6.537648
+    },
+    {
+      "tag": "pt_expt_comp_opt1",
+      "nloc": 1536,
+      "median_ms": 23.9539,
+      "us_per_atom": 15.595,
+      "katom_step_s": 64.12,
+      "peak_vram_mb": 772.13,
+      "energy_per_atom": -155.95453539,
+      "force_l2": 18.491271
+    },
+    {
+      "tag": "pt_expt_comp_opt1",
+      "nloc": 5184,
+      "median_ms": 66.2973,
+      "us_per_atom": 12.7888,
+      "katom_step_s": 78.19,
+      "peak_vram_mb": 2543.95,
+      "energy_per_atom": -155.95453539,
+      "force_l2": 33.970607
+    },
+    {
+      "tag": "pt_expt_comp_opt1",
+      "nloc": 12288,
+      "median_ms": 351.8408,
+      "us_per_atom": 28.6329,
+      "katom_step_s": 34.92,
+      "peak_vram_mb": 5999.44,
+      "energy_per_atom": -155.95453537,
+      "force_l2": 52.301222
+    },
+    {
+      "tag": "pt_expt_comp_opt1",
+      "nloc": 24000,
+      "error": "The callable still throws an out-of-memory (OOM) error even when batch size is 1!"
+    }
+  ],
+  "pt_fp32_comp_opt1_vesin": [
+    {
+      "tag": "pt_fp32_comp_opt1_vesin",
+      "nloc": 192,
+      "median_ms": 12.5132,
+      "us_per_atom": 65.1727,
+      "katom_step_s": 15.34,
+      "peak_vram_mb": 43.49,
+      "energy_per_atom": -155.9532814,
+      "force_l2": 18.999724
+    },
+    {
+      "tag": "pt_fp32_comp_opt1_vesin",
+      "nloc": 1536,
+      "median_ms": 19.4459,
+      "us_per_atom": 12.6601,
+      "katom_step_s": 78.99,
+      "peak_vram_mb": 121.57,
+      "energy_per_atom": -155.9532814,
+      "force_l2": 53.73938
+    },
+    {
+      "tag": "pt_fp32_comp_opt1_vesin",
+      "nloc": 5184,
+      "median_ms": 20.7923,
+      "us_per_atom": 4.0109,
+      "katom_step_s": 249.32,
+      "peak_vram_mb": 327.09,
+      "energy_per_atom": -155.95328153,
+      "force_l2": 98.725387
+    },
+    {
+      "tag": "pt_fp32_comp_opt1_vesin",
+      "nloc": 12288,
+      "median_ms": 45.9885,
+      "us_per_atom": 3.7426,
+      "katom_step_s": 267.2,
+      "peak_vram_mb": 727.6,
+      "energy_per_atom": -155.9532814,
+      "force_l2": 151.99796
+    },
+    {
+      "tag": "pt_fp32_comp_opt1_vesin",
+      "nloc": 24000,
+      "median_ms": 98.6457,
+      "us_per_atom": 4.1102,
+      "katom_step_s": 243.3,
+      "peak_vram_mb": 1386.82,
+      "energy_per_atom": -155.95328137,
+      "force_l2": 212.423526
+    }
+  ]
+}
