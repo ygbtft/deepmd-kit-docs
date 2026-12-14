@@ -1,0 +1,26 @@
+=== CPU ROOFLINE CALIBRATION ===
+
+[1] STREAM Triad DRAM Bandwidth (768 MB footprint):
+  threads= 1 : 21.22 GB/s
+  threads= 2 : 22.83 GB/s
+  threads= 4 : 23.73 GB/s
+  threads= 8 : 23.22 GB/s
+  threads=16 : 23.06 GB/s
+  threads=32 : 22.90 GB/s
+
+[2] Cache Hierarchy Bandwidth Sweep (16 threads):
+  footprint=    192 KiB (  0.19 MiB) :   127.42 GB/s
+  footprint=    512 KiB (  0.50 MiB) :   344.02 GB/s
+  footprint=   2048 KiB (  2.00 MiB) :   753.56 GB/s
+  footprint=   8192 KiB (  8.00 MiB) :  1009.34 GB/s
+  footprint=  24576 KiB ( 24.00 MiB) :   843.39 GB/s
+  footprint=  49152 KiB ( 48.00 MiB) :   744.51 GB/s
+  footprint=  98304 KiB ( 96.00 MiB) :    40.11 GB/s
+  footprint= 262144 KiB (256.00 MiB) :    25.86 GB/s
+  footprint= 786432 KiB (768.00 MiB) :    23.19 GB/s
+
+[3] Sustained FMA Compute Ceiling:
+  FP64 (1 thread)  : 82.45 GFLOP/s
+  FP64 (16 threads): 966.62 GFLOP/s
+  FP32 (1 thread)  : 175.23 GFLOP/s
+  FP32 (16 threads): 1468.22 GFLOP/s
