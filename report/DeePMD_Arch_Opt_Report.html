@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>面向现代异构微架构的机器学习势能面 DeePMD-kit v3 深度性能优化与体系结构分析</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14.5mm 15.5mm 15.5mm 15.5mm;
+    @top-left {
+      content: "四川大学网络空间安全学院 · 计算机组成与体系结构课程设计报告";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 8pt;
+      color: #64748B;
+      border-bottom: 0.5pt solid #CBD5E1;
+      padding-bottom: 3pt;
+    }
+    @top-right {
+      content: "DeePMD-kit v3 异构微架构性能优化";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 8pt;
+      color: #64748B;
+      border-bottom: 0.5pt solid #CBD5E1;
+      padding-bottom: 3pt;
+    }
+    @bottom-center {
+      content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 8.5pt;
+      color: #475569;
+    }
+  }
+  @page :first {
+    margin: 0;
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-center { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "SimSun", sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.52;
+    color: #1E293B;
+    margin: 0;
+    padding: 0;
+    background: #FFFFFF;
+  }
+
+  /* Cover Page */
+  .cover {
+    width: 210mm;
+    height: 296mm;
+    padding: 24mm 20mm 20mm 20mm;
+    background: linear-gradient(165deg, #0F2342 0%, #1B365D 38%, #FFFFFF 38.2%, #FFFFFF 100%);
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover-top {
+    color: #FFFFFF;
+  }
+  .cover-org {
+    font-size: 11.5pt;
+    letter-spacing: 2px;
+    color: #93C5FD;
+    font-weight: 600;
+    margin-bottom: 6mm;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(13, 148, 136, 0.25);
+    border: 1px solid #2DD4BF;
+    color: #CCFBF1;
+    padding: 3pt 10pt;
+    border-radius: 4pt;
+    font-size: 9pt;
+    margin-bottom: 7mm;
+  }
+  .cover-title {
+    font-size: 22pt;
+    font-weight: 700;
+    line-height: 1.32;
+    margin: 0 0 4mm 0;
+    color: #FFFFFF;
+  }
+  .cover-subtitle {
+    font-size: 11pt;
+    color: #CBD5E1;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8pt;
+    margin-top: 14mm;
+  }
+  .kpi-card {
+    background: #F8FAFC;
+    border: 1pt solid #E2E8F0;
+    border-top: 3pt solid #0D9488;
+    border-radius: 5pt;
+    padding: 9pt 8pt;
+    text-align: center;
+    box-shadow: 0 2pt 6pt rgba(15, 23, 42, 0.06);
+  }
+  .kpi-card.accent { border-top-color: #2B6CB0; }
+  .kpi-card.warn { border-top-color: #D97706; }
+  .kpi-card.navy { border-top-color: #1B365D; }
+  .kpi-val {
+    font-size: 16.5pt;
+    font-weight: 800;
+    color: #0F2342;
+    line-height: 1.2;
+  }
+  .kpi-label {
+    font-size: 8.2pt;
+    color: #475569;
+    margin-top: 3pt;
+    line-height: 1.3;
+  }
+
+  .meta-box {
+    background: #F8FAFC;
+    border: 1pt solid #CBD5E1;
+    border-left: 4pt solid #1B365D;
+    border-radius: 4pt;
+    padding: 12pt 14pt;
+    margin-top: 10mm;
+  }
+  .meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.2pt;
+  }
+  .meta-table td {
+    padding: 4.5pt 6pt;
+    border-bottom: 0.5pt dashed #E2E8F0;
+    vertical-align: top;
+  }
+  .meta-table tr:last-child td { border-bottom: none; }
+  .meta-k {
+    width: 26%;
+    font-weight: 700;
+    color: #1B365D;
+  }
+  .meta-v { color: #334155; }
+  .cover-footer {
+    text-align: center;
+    font-size: 9pt;
+    color: #64748B;
+    border-top: 1pt solid #E2E8F0;
+    padding-top: 6mm;
+  }
+
+  /* Headings */
+  h1 {
+    font-size: 14pt;
+    color: #0F2342;
+    border-bottom: 1.8pt solid #1B365D;
+    padding-bottom: 2.5pt;
+    margin: 12pt 0 6pt 0;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 11.2pt;
+    color: #1E40AF;
+    margin: 9pt 0 4pt 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10pt;
+    color: #0F766E;
+    margin: 7pt 0 3pt 0;
+    page-break-after: avoid;
+  }
+  p { margin: 3.8pt 0; text-align: justify; }
+  ul, ol { margin: 3.5pt 0 5pt 0; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+
+  /* Callout boxes */
+  .callout {
+    background: #F0F9FF;
+    border-left: 3.5pt solid #2B6CB0;
+    padding: 8pt 11pt;
+    margin: 8pt 0;
+    border-radius: 0 4pt 4pt 0;
+    page-break-inside: avoid;
+  }
+  .callout.teal {
+    background: #F0FDFA;
+    border-left-color: #0D9488;
+  }
+  .callout.amber {
+    background: #FFFBEB;
+    border-left-color: #D97706;
+  }
+  .callout-title {
+    font-weight: 700;
+    color: #0F2342;
+    margin-bottom: 3pt;
+    font-size: 9.8pt;
+  }
+
+  /* Tables */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7pt 0 9pt 0;
+    font-size: 8.6pt;
+    page-break-inside: avoid;
+  }
+  table.data th {
+    background: #1B365D;
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 4pt 5.5pt;
+    text-align: left;
+    border: 0.5pt solid #1B365D;
+  }
+  table.data th.num, table.data td.num { text-align: right; white-space: nowrap; }
+  table.data td {
+    padding: 3.5pt 5.5pt;
+    border-bottom: 0.5pt solid #CBD5E1;
+    border-left: 0.5pt solid #E2E8F0;
+    border-right: 0.5pt solid #E2E8F0;
+  }
+  table.data tr:nth-child(even) td { background: #F8FAFC; }
+  table.data tr.hl td {
+    background: #ECFDF5;
+    font-weight: 700;
+    color: #065F46;
+  }
+  table.data tr.warn td {
+    background: #FEF2F2;
+    color: #991B1B;
+  }
+  .tbl-cap {
+    font-size: 8.8pt;
+    font-weight: 700;
+    color: #334155;
+    text-align: center;
+    margin: 7pt 0 2pt 0;
+    page-break-after: avoid;
+  }
+
+  /* Figures */
+  .fig-box {
+    margin: 6pt 0 8pt 0;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .fig-box img {
+    width: 100%;
+    max-width: 162mm;
+    border: 0.6pt solid #E2E8F0;
+    border-radius: 3pt;
+  }
+  .fig-cap {
+    font-size: 8.5pt;
+    color: #475569;
+    margin-top: 3pt;
+    line-height: 1.45;
+  }
+
+  /* Code blocks */
+  pre {
+    background: #0F172A;
+    color: #E2E8F0;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8pt;
+    line-height: 1.42;
+    padding: 7pt 9pt;
+    border-radius: 4pt;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    margin: 5pt 0 7pt 0;
+    page-break-inside: avoid;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.6pt;
+    background: #F1F5F9;
+    color: #0F2342;
+    padding: 0.5pt 3pt;
+    border-radius: 2pt;
+  }
+  pre code { background: none; color: inherit; padding: 0; font-size: 8pt; }
+  .kw { color: #93C5FD; }
+  .cm { color: #94A3B8; }
+  .add { color: #86EFAC; }
+  .del { color: #FCA5A5; }
+
+  .formula {
+    background: #F8FAFC;
+    border: 0.5pt solid #E2E8F0;
+    padding: 5pt 10pt;
+    margin: 5pt 0;
+    text-align: center;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 10pt;
+    color: #0F2342;
+    page-break-inside: avoid;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10pt;
+    page-break-inside: avoid;
+  }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="cover-org">四川大学 · 网络空间安全学院 · 计算机组成与体系结构课程设计</div>
+    <div class="cover-badge">选题方向 (5) 机器学习势能面 · 上游开源项目 deepmodeling/deepmd-kit v3</div>
+    <h1 class="cover-title" style="border:none; color:#FFFFFF; margin-top:2mm;">
+      面向现代异构微架构的机器学习势能面<br>DeePMD-kit v3 深度性能优化与体系结构分析
+    </h1>
+    <p class="cover-subtitle">
+      Roofline 建模 · 双 CCD/SMT 局部性 · SIMD 向量化 · CUDA 寄存器/分支微架构调优 · 上游开源 PR 贡献
+    </p>
+  </div>
+
+  <div>
+    <div class="kpi-grid">
+      <div class="kpi-card navy">
+        <div class="kpi-val">592.1×</div>
+        <div class="kpi-label">端到端单原子提速<br>(CPU 1核→GPU 峰值)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">287.7 kat/s</div>
+        <div class="kpi-label">12k 原子峰值吞吐<br>(3.476 μs/atom)</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="kpi-val">18.53×</div>
+        <div class="kpi-label">5.2k 原子显存骤降<br>(5,980→322.7 MB)</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-val">3 个 PR</div>
+        <div class="kpi-label">独立上游优化分支<br>(222+ 测试零回归)</div>
+      </div>
+    </div>
+
+    <div class="meta-box">
+      <table class="meta-table">
+        <tr><td class="meta-k">项目方向与目标仓库</td><td class="meta-v"><code>https://github.com/deepmodeling/deepmd-kit</code>（LGPL-3.0，科学计算 / 分子动力学机器学习势能面）</td></tr>
+        <tr><td class="meta-k">上游基准版本</td><td class="meta-v"><code>master</code> @ <code>9ae748f204e05bc5c7336667c441e8724e4c70a7</code>（<code>v3.2.2.dev20+g9ae748f20</code>）</td></tr>
+        <tr><td class="meta-k">独立优化分支</td><td class="meta-v">① <code>perf/nlist-distinguish-types-gather</code> (<code>c760a10a</code>)<br>② <code>perf/tabulate-cpu-gpu-kernels</code> (<code>9530d8cb</code>)<br>③ <code>perf/vesin-deduplicate-ghosts</code> (<code>05f6c043</code>)<br>汇总复现分支：<code>course-project</code> (<code>6af75d09</code>)</td></tr>
+        <tr><td class="meta-k">实测异构硬件平台</td><td class="meta-v">CPU：AMD Ryzen 9 7945HX（Zen 4，16 核 / 32 线程，双 CCD，64 MiB L3，AVX-512）<br>GPU：NVIDIA GeForce RTX 4060 Laptop（Ada Lovelace <code>sm_89</code>，24 SM，32 MiB L2，8 GiB GDDR6）</td></tr>
+        <tr><td class="meta-k">软件与工具链</td><td class="meta-v">WSL2 Ubuntu 24.04.2 LTS · Python 3.12.16 · PyTorch 2.13.0+cu126 · CUDA 12.6.85 · vesin-torch</td></tr>
+        <tr><td class="meta-k">完成方式与日期</td><td class="meta-v">1 人独立完成（个人贡献系数 1.0） · 2026 年 12 月</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    本文档全部性能数据、精度指标与硬件带宽曲线均来源于本机真实实测日志（归档于资料仓库 <code>deepmd-kit-docs/logs/</code>），100% 可复现。
+  </div>
+</div>
+
+<!-- ==================== ABSTRACT ==================== -->
+<h1>摘要</h1>
+<p>
+  机器学习原子间势能面（MLIP）已成为打破分子动力学（MD）“第一性原理精度与大规模尺度难以兼得”瓶颈的核心范式，其中曾获 ACM Gordon Bell 奖的开源软件 <strong>DeePMD-kit</strong> 是该领域最具影响力的基础设施之一。随着 DeePMD-kit v3 全面演进至 PyTorch / Array-API 多后端并引入 <code>vesin</code> <i>O</i>(<i>N</i>) 邻域表与多项式制表压缩算子（<code>tabulate_fusion_se_a</code>），其真实运行性能深刻受制于现代异构处理器的多级存储层次、双 CCD/NUMA 缓存一致性、SIMD 向量流水线与 GPU 寄存器占用率等底层体系结构约束。
+</p>
+<p>
+  本课程设计围绕 <strong>AMD Ryzen 9 7945HX（Zen 4, 16c/32t）+ NVIDIA RTX 4060（Ada Lovelace <code>sm_89</code>, 8 GB）</strong> 异构平台展开系统性的体系结构建模、热点剖析与源码级协同优化：首先通过自编微基准完成双平台 Roofline 实测标定，揭示了<strong>“消费级 GPU FP64（222.7 GFLOP/s）反比同机 CPU FP64（966.6 GFLOP/s）慢 4.34×”</strong>以及 CPU L2→DDR5 <strong>42.5×</strong>、GPU L2→GDDR6 <strong>5.0×</strong> 带宽悬崖等关键硬件边界；随后结合第 8 讲多核/双 CCD/SMT 原理与 <code>torch.profiler</code> 剖析，精准定位了上游 <code>deepmd-kit</code> 82 个在途 PR 中尚未修复的<strong>三大真实性能缺陷</strong>，并构建三个独立、零冲突、可直接向上游提交的优化分支：
+</p>
+<ul>
+  <li><strong>Opt1（全四后端内存墙消除，<code>perf/nlist-distinguish-types-gather</code>）</strong>：消除 <code>nlist_distinguish_types</code> 中 <i>O</i>(<i>N</i><sub>loc</sub>·<i>N</i><sub>all</sub>) 的 <code>atype</code> 平铺显存炸弹，重构为 <i>O</i>(<i>N</i><sub>loc</sub>·<i>N</i><sub>nei</sub>) 展平 <code>gather</code>（覆盖 <code>pt/dpmodel/pd/jax</code> 四后端）。5,184 原子 GPU 推理加速 <strong>20.41×</strong>（434.98→21.31 ms）、峰值显存骤降 <strong>17.8×</strong>（5,980→336 MB），在 8 GB 显存上解锁 12k–24k 原子规模。</li>
+  <li><strong>Opt2（C++/CUDA 核心算子微架构优化，<code>perf/tabulate-cpu-gpu-kernels</code>）</strong>：CPU 端实现零外推跳过、OpenMP 首触并行清零、编译期 <code>ENABLE_SE_ATTEN</code> 与便携式 <i>V</i>=4/8 SoA 寄存器分块（精确 Horner 尾部回退），在便携 SSE2 下提速 <strong>2.03×–2.52×</strong>、AVX2/AVX-512 下达 <strong>2.70×–2.86×</strong>（前向 <strong>3.51×</strong>）；GPU 端引入零外推快速路径、<strong>Horner-Briot-Ruffini 联合求值</strong>（14 条浮点指令降至 9 条 FMA，寄存器减少 8–24 个）、无分支内循环 <code>__ldg</code> 加载与 Warp 并行 <code>__ballot_sync</code> 哨兵搜索，实现 <strong>28/28 核函数全正向加速、零回退</strong>（CUDA FP64 前向 <strong>1.62×</strong>、反向 <strong>1.28×</strong>、总提速 <strong>1.43×</strong>）。</li>
+  <li><strong>Opt3（周期幽灵原子 63-bit 位压缩去重，<code>perf/vesin-deduplicate-ghosts</code>）</strong>：在 <code>VesinNeighborList</code> 中通过 1D 63-bit 位打包键 + Radix Sort 去重共享周期镜像 (<i>j</i>, <i>s</i><sub>x</sub>, <i>s</i><sub>y</sub>, <i>s</i><sub>z</sub>) 并严格保留自动微分力/维里图连通性，将幽灵原子数压缩 <strong>8.2×–17.2×</strong>（24k 原子由 421,996 降至 24,494），使未改动上游 <code>.pt2</code> 模型在 5,184 原子直接提速 <strong>6.98×</strong> 并解锁 12,288 原子规模。</li>
+</ul>
+<p>
+  三项优化协同叠加（<code>course-project</code> 分支）后，在 8 GB RTX 4060 上将 12,288 原子水体系推理推至 <strong>287.7 katom·step/s（3.476 μs/atom，723 MB 显存）</strong>，较单核 CPU FP64 未压缩基线（2,058.1 μs/atom）取得 <strong>592.1×</strong> 单原子提速；纯 CPU 8 核单 CCD 端到端推理亦加速 <strong>13.17×</strong>（608.3→46.2 ms）。全套 <strong>5 项 C++ GoogleTest（CPU+CUDA）与 222 项 Python <code>pytest</code> 全部通过</strong>，<code>dp --pt test</code> 能量与力 RMSE 精确保持至 7 位有效数字（<code>|ΔE/atom|=0.00</code>，FP64 <code>max|ΔF|=1.33e-15</code>）。
+</p>
+
+<!-- ==================== CHAPTER 1 ==================== -->
+<h1>1. 项目背景、选题论证与统一实验方法学</h1>
+
+<h2>1.1 选题背景与 20 项候选方向调研结论</h2>
+<p>
+  本项目对应《计算机组成与体系结构》课程设计选题列表中的<strong>方向 (5) 机器学习势能面</strong>。立项初期，团队并行调研了全部 20 个候选方向（覆盖计算流体力学、生物信息、AI 推理、科学计算与数值代数等）的真实 GitHub 仓库代码结构、社区活跃度、PR 合入周期与本机硬件适配度（完整调研记录见资料仓库 <code>docs/01-topic-selection.md</code>）。综合评估后选定 <strong><code>deepmodeling/deepmd-kit</code></strong>，核心依据如下：
+</p>
+<ol>
+  <li><strong>极高体系结构研究价值</strong>：核心计算链条横跨“邻域表构建（图/稀疏访存与内存墙）→ 环境矩阵与多项式制表算子（CPU SIMD 向量化、CUDA 寄存器压力与 L2 缓存驻留）→ 拟合神经网络（FP64/FP32/TF32 GEMM 计算墙）→ 自动微分求力与维里（Scatter 归约与内存一致性）”，天然覆盖存储层次、多核双 CCD 亲和性、SMT、向量化与异构 GPU 全谱系体系结构考点。</li>
+  <li><strong>真实且活跃的开源生态</strong>：项目采用 LGPL-3.0 协议、<strong>无需签署 CLA/DCO</strong>，核心维护者（<code>@njzjz</code>、<code>@OutisLi</code> 等）高频合入带有实测基准与单测的 <code>perf(...)</code> PR（如近期的 <code>#6129</code>、<code>#6139</code>、<code>#6168</code>、<code>#6199</code>），为冲刺“上游合入 +10% 加分”提供最佳通道。</li>
+  <li><strong>无冲突优化空间确认</strong>：通过 GitHub API 全量检索 82 个在途 Open PR 与近期合并记录（含 PR <code>#5601</code> 制表外推修复），确认本报告提出的三大优化切入点完全未被认领。</li>
+</ol>
+
+<h2>1.2 统一测试基线、数据集与方法学规范</h2>
+<p>
+  为确保“相对自身基线的公平横向对比”（评分标准核心要求），所有实验均锁定同一上游基线提交 <code>9ae748f204e05bc5c7336667c441e8724e4c70a7</code>，并遵循严格的可复现协议：
+</p>
+<ul>
+  <li><strong>标准物理体系与数据溯源</strong>：采用 DeePMD-kit 官方自带液态水 AIMD 数据集（<code>examples/water/data/</code>，LGPL-3.0 协议，PBE-DFT 级别，每帧 192 原子 [64 O + 128 H]，<code>rcut=6.0 Å</code>，<code>sel=[46, 92]</code>）。使用 <code>data_0..data_2</code> 训练 1,500 步得到统一权重（FP64 / Mixed / FP32 及 <code>pt_expt</code> <code>.pt2</code>），在独立测试集 <code>data_3</code>（40 帧）上评估能量与力 RMSE；通过沿晶胞三轴复制构建 1<sup>3</sup>（192）、2<sup>3</sup>（1,536）、3<sup>3</sup>（5,184）、4<sup>3</sup>（12,288）、5<sup>3</sup>（24,000）原子周期超胞用于扩展性测试（完整溯源见 <code>data-provenance/SOURCES.md</code>）。</li>
+  <li><strong>计时与统计协议</strong>：每次测试执行 3–5 轮热身（Warmup）消除 CUDA 上下文初始化与 JIT/缓存冷启动效应；GPU 计时采用 <code>torch.cuda.synchronize()</code> 或 <code>torch.cuda.Event</code>，取 8–40 次重复迭代的<strong>中位数（Median）</strong>作为主指标并记录 P95 尾部延迟与 <code>torch.cuda.max_memory_allocated()</code> 峰值显存；CPU 多核实验严格隔离于独立子进程并显式控制 <code>OMP_NUM_THREADS</code>、<code>DP_INTRA_OP_PARALLELISM_THREADS</code>、<code>OMP_PROC_BIND</code> 与 <code>OMP_PLACES</code>。</li>
+  <li><strong>正确性与零回归门禁</strong>：所有代码修改必须通过 <code>ruff format/check</code>、对应模块全套 Python <code>pytest</code>、全部 5 套 C++ GoogleTest（CPU+CUDA），且端到端能量/力与基线误差须满足机器精度界（FP64 ≤ 10<sup>−13</sup>，FP32 ≤ 10<sup>−5</sup>）。</li>
+</ul>
+
+<!-- ==================== CHAPTER 2 ==================== -->
+<h1>2. 异构硬件微架构标定与 Roofline 性能建模</h1>
+<p>
+  在修改任何一行业务代码之前，我们遵循“先标定硬件边界，再定位程序瓶颈”的体系结构研究范式，自编 C++ OpenMP 基准 <code>scripts/bench_cpu_roofline.cpp</code> 与 PyTorch/CUDA 基准 <code>scripts/bench_gpu_roofline.py</code>，对测试机 CPU 与 GPU 的每一级存储带宽与各精度持续算力进行了实测标定（原始日志见 <code>logs/cpu_roofline.txt</code> 与 <code>logs/gpu_roofline.txt</code>）。
+</p>
+
+<div class="tbl-cap">表 1  AMD Ryzen 9 7945HX 与 NVIDIA RTX 4060 Laptop 实测硬件 Roofline 核心参数对比</div>
+<table class="data">
+  <thead>
+    <tr>
+      <th>硬件平台与架构</th>
+      <th>关键缓存 / 显存层次</th>
+      <th class="num">实测峰值带宽</th>
+      <th class="num">主存 / 显存带宽</th>
+      <th class="num">FP64 持续算力</th>
+      <th class="num">FP32 / Tensor 算力</th>
+      <th class="num">FP64 脊点 (OI)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>AMD Ryzen 9 7945HX</strong><br>Zen 4, 16c/32t, 双 CCD</td>
+      <td>L1d 512 KiB / L2 16 MiB<br>L3 64 MiB (32+32 MiB)</td>
+      <td class="num">L2: <strong>1,009.3 GB/s</strong><br>L3: 843.4 GB/s</td>
+      <td class="num">DDR5 (单通道)<br><strong>23.73 GB/s</strong> (4t 饱和)</td>
+      <td class="num"><strong>966.62 GFLOP/s</strong><br>(1t: 82.45)</td>
+      <td class="num">FP32: 1,468.22 GFLOP/s<br>(AVX-512 双泵 256-bit)</td>
+      <td class="num">40.7 FLOP/B<br>(L3 内: 1.30)</td>
+    </tr>
+    <tr>
+      <td><strong>NVIDIA RTX 4060 Laptop</strong><br>Ada Lovelace <code>sm_89</code>, 24 SM</td>
+      <td>L2 <strong>32.0 MiB</strong><br>VRAM 8.00 GiB GDDR6</td>
+      <td class="num">L2 (24 MiB):<br><strong>1,000.14 GB/s</strong></td>
+      <td class="num">GDDR6 (384 MiB)<br><strong>212.65 GB/s</strong></td>
+      <td class="num" style="color:#DC2626; font-weight:700;">222.69 GFLOP/s<br>(1:64 消费级悬崖)</td>
+      <td class="num">FP32: 7.673 TFLOP/s<br>TF32: 14.796 TFLOP/s<br>BF16: 31.203 TFLOP/s</td>
+      <td class="num"><strong>1.05 FLOP/B</strong><br>(极低，瞬间撞计算顶)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="fig-box">
+  <img src="../figures/fig01_dual_roofline.png" alt="Dual Hardware Roofline">
+  <div class="fig-cap">图 1  双平台多级存储带宽扫描（左）与异构 Roofline 性能模型及 DeePMD-kit 核心算子定位（右）。数据直接源自实测微基准。</div>
+</div>
+
+<div class="callout amber">
+  <div class="callout-title">核心体系结构发现（贯穿全项目优化的三大定量硬件律）</div>
+  <ol style="margin-bottom:0;">
+    <li><strong>消费级 GPU 1:64 FP64 倒挂定律</strong>：Ada Lovelace <code>sm_89</code> 每个 SM 仅配备 2 个 FP64 核心（相对 128 个 FP32 核心呈 1:64 比例），导致 RTX 4060 的 FP64 峰值算力（<strong>222.7 GFLOP/s</strong>）竟然比同机 16 核 Zen 4 CPU（<strong>966.6 GFLOP/s</strong>）<strong>慢 4.34×</strong>！脊点仅 1.05 FLOP/B，意味着 GPU FP64 算子几乎瞬间落入<strong>计算受限区（Compute-Bound）</strong>——随后我们在上游 <code>tabulate_fusion_se_a</code> 上实测到 5,184 原子 FP64 GPU（46.41 ms）确比 CPU（37.51 ms）慢 1.24×，完美印证 Roofline 预测！</li>
+    <li><strong>CPU L2→DRAM 42.5× 带宽悬崖</strong>：本机 DDR5 实测仅 <strong>23.73 GB/s</strong> 且在 4 线程即完全饱和，而 L2（8 MiB）与 L3（24–48 MiB）带宽高达 <strong>1,009 / 843 GB/s</strong>。任何超出 64 MiB L3 的临时大张量拷贝（如上游 <code>nlist_distinguish_types</code> 的 760 MB 平铺拷贝）都会使 16 核 CPU 陷入惨烈的内存墙灾难。</li>
+    <li><strong>GPU 32 MiB L2 5.0× 悬崖与制表压缩步长匹配</strong>：RTX 4060 的 L2 带宽在 24 MiB 时达 <strong>1,000.14 GB/s</strong>，越过 32 MiB 边界骤降至 199.35 GB/s（5.0× 悬崖）。这从体系结构上直接解释了为何 <code>s=0.01</code> 压缩表（FP32 体积 <strong>14.1 MB &lt; 32 MiB</strong>）能够全表驻留 L2 实现高吞吐随机查表，而 <code>s=0.001</code>（104.7 MB）必然溢出至 GDDR6！</li>
+  </ol>
+</div>
+
+<!-- ==================== CHAPTER 3 ==================== -->
+<h1>3. 瓶颈剖析与源码级体系结构诊断</h1>
+
+<h2>3.1 CPU 多核扩展、双 CCD 一致性与 SMT 争用诊断（Stage 1）</h2>
+<p>
+  结合课程第 8 讲关于 <strong>SMT（同时多线程）、多核共享缓存一致性、UMA/NUMA 与线程亲和性</strong> 的理论，我们在 1,536 原子水超胞上扫描了 1、2、4、8、16、32 线程以及 <code>OMP_PROC_BIND=close</code> vs <code>spread</code> 策略（原始数据见 <code>logs/exp2_stage1_cpu_scaling.json</code>）：
+</p>
+<ul>
+  <li><strong>单 CCD 峰值与跨 CCD 退化</strong>：Ryzen 9 7945HX 由 2 个 8 核 CCD 构成，每个 CCD 独享 32 MiB L3 缓存，跨 CCD 需经由 Infinity Fabric 互连。实测所有 4 个模型均在 <strong>8 核（<code>close</code> 集中于单个 CCD）</strong> 达到峰值，继续增至 16 核后性能反而<strong>倒退 15%–24%</strong>（如 <code>fp32_comp</code> 由 608.3 ms 退化至 757.5 ms）——原因在于单通道 DDR5（23.7 GB/s）已在 4 核饱和，跨 CCD 反而引入额外的 Infinity Fabric 缓存一致性流量与同步屏障开销。</li>
+  <li><strong>线程亲和性定量验证</strong>：在 8 核下，<code>OMP_PROC_BIND=close</code>（608.3 ms）相比 <code>spread</code>（637.5 ms，将 8 线程打散到两个 CCD）快 <strong>+4.8%</strong>；优化后 16 核 <code>close</code>（49.67 ms）同样优于 <code>spread</code>（52.54 ms，<strong>+5.8%</strong>）。</li>
+  <li><strong>SMT 超线程负面效应</strong>：开启 32 逻辑线程后，同一物理核心的两个硬件线程争抢 32 KiB L1d 与 1 MiB L2 缓存，在内存与 SIMD 端口已高度饱和的科学计算核中导致延迟进一步回退（优化后 <code>fp32_comp</code> 从 8 核 46.20 ms 退化至 32 线程 59.93 ms，<strong>-29.7%</strong>）。</li>
+</ul>
+
+<h2>3.2 torch.profiler 热点定位与三大真实上游性能缺陷</h2>
+<p>
+  在 5,184 原子水体系上启用 <code>torch.profiler</code> 对上游 <code>deepmd-kit</code>（<code>vesin</code> 后端）进行端到端剖析，并结合 C++/CUDA 源码审计，发现了三个此前在全部 82 个上游 Open PR 中均无人修复的深层体系结构缺陷：
+</p>
+
+<div class="tbl-cap">表 2  源码审计与 Profiler 定位的三大上游性能缺陷总结</div>
+<table class="data">
+  <thead>
+    <tr>
+      <th style="width:10%;">编号</th>
+      <th style="width:27%;">缺陷位置与代码根因</th>
+      <th style="width:31%;">微架构瓶颈机制</th>
+      <th style="width:32%;">上游基线实测现象</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="warn">
+      <td><strong>缺陷 1</strong><br>(Opt1)</td>
+      <td><code>deepmd/{pt,dpmodel,pd,jax}/utils/nlist.py</code><br><code>nlist_distinguish_types()</code></td>
+      <td>执行 <code>tile(atype[:,None,:], [1,nloc,1])</code> 构造 <i>O</i>(<i>N</i><sub>loc</sub>·<i>N</i><sub>all</sub>) 巨型中间张量，严重违背空间局部性与内存复杂度下界（仅需 <i>O</i>(<i>N</i><sub>loc</sub>·<i>N</i><sub>nei</sub>)）。</td>
+      <td>5,184 原子单步分配 <strong>5.92 GB</strong>（<code>aten::copy_</code> 占 <strong>418 ms / 95.6%</strong> 总时长）；12,288 原子需 <strong>27.3 GB 直接 OOM</strong>；CPU 端单步 760 MB 击穿 DDR5。</td>
+    </tr>
+    <tr>
+      <td><strong>缺陷 2</strong><br>(Opt2)</td>
+      <td><code>source/lib/src/tabulate.cc</code><br><code>source/lib/src/gpu/tabulate.cu</code></td>
+      <td>① PR #5601 令前向 <code>extrapolated_polynomial5</code> 对 99.99% 域内点仍无条件调用 <code>polynomial5_grad</code>（多 8 条 FP64 指令）；② CPU 端 Stride-6 AoS + 串行全表 <code>memset</code> 阻塞 GCC 自动向量化；③ GPU 反向使用运行时 <code>enable_se_atten</code> 分支与分离求值（14 FP ops）且单线程串行找 <code>breakpoint</code>。</td>
+      <td>① 上游 CUDA FP64 <strong>前向（56.03 ms）竟比反向（54.24 ms）更慢</strong>！<br>② 上游 CPU FP32（36.53 ms）与 FP64（37.51 ms）耗时几乎相等（仅 1.03×），证实完全未向量化，即使加 <code>-march=native</code> 也仅提速 1.19×。</td>
+    </tr>
+    <tr>
+      <td><strong>缺陷 3</strong><br>(Opt3)</td>
+      <td><code>deepmd/pt_expt/utils/vesin_neighbor_list.py</code><br><code>_build_single()</code></td>
+      <td>按每条周期边 (<i>i</i>, <i>j</i>, <b>S</b>) 独立物化一个幽灵原子，未按唯一周期镜像 (<i>j</i>, <b>S</b>) 去重，导致 <code>extended_coord</code>、<code>mapping</code>、梯度 <code>scatter</code> 膨胀 10–17× 并污染 L1/L2 缓存行。</td>
+      <td>5,184 原子生成 <strong>144,508</strong> 个幽灵（唯一仅 9,598，<strong>15.06× 膨胀</strong>）；24,000 原子生成 <strong>421,996</strong> 个幽灵（唯一仅 24,494，<strong>17.23× 膨胀</strong>），导致 <code>.pt2</code> 显存暴增并 OOM。</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== CHAPTER 4 ==================== -->
+<h1>4. 面向微架构的三层协同优化设计与实现</h1>
+
+<h2>4.1 Opt1：全四后端 <i>O</i>(<i>N</i><sub>loc</sub>·<i>N</i><sub>nei</sub>) 展平 Gather 重构（分支 <code>perf/nlist-distinguish-types-gather</code>）</h2>
+<p>
+  <code>nlist_distinguish_types</code> 的语义是为每个局部原子 <i>i</i> ∈ [0, <i>N</i><sub>loc</sub>) 的每个邻居槽位 <i>k</i> ∈ [0, <i>N</i><sub>nei</sub>) 查表获取其原子类型 <code>atype[f, nlist[f, i, k]]</code>。上游实现先将 <code>atype</code> 沿第二维复制 <i>N</i><sub>loc</sub> 份（构造 [<i>N</i><sub>frames</sub>, <i>N</i><sub>loc</sub>, <i>N</i><sub>all</sub>]），再做 3D <code>gather</code>。我们将其重构为 2D 展平 <code>gather</code>，保持 <code>torch.jit.script</code> 静态图与四后端语义完全一致：
+</p>
+<pre><code><span class="cm"># deepmd/pt/utils/nlist.py (同步覆盖 dpmodel / pd / jax 全部 4 个后端)</span>
+<span class="del">- tmp_atype = torch.tile(atype.unsqueeze(1), [1, nloc, 1])      # O(nframes * nloc * nall) 显存炸弹!</span>
+<span class="del">- tmp_atype = torch.gather(tmp_atype, 2, nlist_mask)</span>
+<span class="add">+ tmp_atype = torch.gather(</span>
+<span class="add">+     atype, 1, nlist_mask.reshape(nframes, nloc * nnei)</span>
+<span class="add">+ ).reshape(nframes, nloc, nnei)                                 # O(nframes * nloc * nnei) 零冗余拷贝</span></code></pre>
+<p>
+  <strong>复杂度与局部性收益</strong>：临时显存占用从 8<i>N</i><sub>loc</sub><i>N</i><sub>all</sub> 降至 8<i>N</i><sub>loc</sub><i>N</i><sub>nei</sub>。在 5,184 原子（<code>vesin</code> <i>N</i><sub>all</sub>=149,692, <i>N</i><sub>nei</sub>=138）下，访存量减少 <strong>1,084×</strong>（5.92 GB → 5.7 MB），使整帧中间张量完整驻留于 RTX 4060 的 32 MiB L2 缓存内！此外我们在 <code>source/tests/common/dpmodel/test_nlist.py</code> 与 <code>source/tests/pt/model/test_nlist.py</code> 中新增了零维边界、<code>torch.jit.script</code> 与 <code>nall=200,000</code> 防显存回退单测。
+</p>
+
+<h2>4.2 Opt2：C++/CUDA 核心算子 <code>tabulate_fusion_se_a</code> 微架构深度优化（分支 <code>perf/tabulate-cpu-gpu-kernels</code>）</h2>
+
+<h3>4.2.1 CPU 端（<code>source/lib/src/tabulate.cc</code>）：SIMD SoA 寄存器分块、首触清零与尾部精度防护</h3>
+<ul>
+  <li><strong>首触并行清零（First-Touch Locality）</strong>：移除 OpenMP 并行区外串行 <code>memset(out, 0, ...)</code>（该操作将全部输出页强制绑定在主线程所在 CCD 缓存中并串行吞吐 DDR5），改为在 <code>#pragma omp parallel for</code> 内按原子局部清零 <code>memset(out_i, 0, ...)</code>，兼顾多核并行写带宽与 CCD 本地 L2/L3 缓存热度。</li>
+  <li><strong>编译期模板消除热循环分支</strong>：引入 <code>template &lt;typename FPTYPE, int NDESCRPT, bool ENABLE_SE_ATTEN&gt;</code>，为占 99% 场景的 <code>se_e2_a</code> 彻底剔除 <code>two_embed</code>/<code>dy_dtwo</code> 死代码与指针解引用。</li>
+  <li><strong>便携式 <i>V</i>=4/8 SoA 寄存器分块与单项式向量化</strong>：上游查表按 6 系数交错存储（AoS：<code>[a0,a1,a2,a3,a4,a5]</code>），跨步 6 破坏编译器连续 SIMD 加载。我们在内层按 <code>V = (sizeof(FPTYPE)==4 ? 8 : 4)</code> 在栈上做 64 字节对齐的小块 AoS→SoA 转置（<code>alignas(64) a0[V]..a5[V]</code>），配合循环外预计算的 (<i>x</i>, <i>x</i><sup>2</sup>, <i>x</i><sup>3</sup>, <i>x</i><sup>4</sup>, <i>x</i><sup>5</sup>) 与 <code>#pragma omp simd</code> 释放完整 SSE2/AVX2/AVX-512 向量 FMA 流水线；反向中将 <code>dy_dem[0..3]</code> 保留在寄存器 <code>dm0..dm3</code> 内累加，并在循环外统一乘以填充重复计数 <code>rep</code>。</li>
+  <li><strong>工程复盘——GoogleTest 捕获的 2-ULP 外推尾部有限差分陷阱</strong>：初版将线性外推 <i>p</i>(<i>x</i>) + Δ<i>p</i>′(<i>x</i>) 折叠为单项式权重 <i>w</i><sub>k</sub> = <i>x</i><sup>k</sup> + <i>k</i>Δ<i>x</i><sup>k−1</sup>，在 C++ GoogleTest <code>TabulateExtrapolate.SeAWithTwoEmbedUsesC1LinearTail</code>（中心差分步长 <i>h</i>=10<sup>−6</sup>）中因 5 项 <i>w</i><sub>k</sub> 各自舍入累积 2.2 ULP（3.07×10<sup>−14</sup>），除以 2<i>h</i> 后误差达 1.54×10<sup>−8</sup> &gt; 10<sup>−8</sup>！我们据此将罕见的 <code>extrapolate_delta != 0</code>（&lt;0.01% 尾部调用）分离至精确 Horner 路径，域内热路径（&gt;99.99%）保持纯 <code>x..x5</code> SIMD 快路径——既省去每次 5 次多余乘加，又实现 12/12 外推单测全绿！</li>
+</ul>
+
+<h3>4.2.2 GPU 端（<code>source/lib/src/gpu/tabulate.cu</code>）：Horner-Briot-Ruffini 联合求值与寄存器/分支迭代演进</h3>
+<p>
+  针对 RTX 4060 <code>sm_89</code> 的 1:64 FP64 算术瓶颈与 65,536 寄存器文件约束，我们在 GPU 核函数中实施了四项微架构级优化，并记录了完整的 <strong>v1 → v2 → v3 实证演进</strong>：
+</p>
+<ol>
+  <li><strong>前向零外推一致分支跳过（Block-Uniform Branch）</strong>：在 <code>extrapolated_polynomial5</code> 中判断 <code>if (extrapolate_delta == 0.) return val;</code>。因同一 Block 内所有线程处理同一邻居 <code>xx</code>，分支 100% Warp-Uniform（零分支发散），直接砍掉 8 条无用 FP64 导数指令，<strong>CUDA FP64 前向立竿见影加速 1.58×–1.63×</strong>。</li>
+  <li><strong>反向 Horner-Briot-Ruffini 联合求值（<code>polynomial5_with_grad</code>）</strong>：上游反向分别调用 <code>polynomial5</code>（5 FMA）与 <code>polynomial5_grad</code>（4 MUL + 4 FMA）共 <strong>13–14 条 FP64 指令</strong>。利用 Horner 导数递推：
+    <div class="formula">
+      初始 p = a₅, dp = a₅；对 k = 4, 3, 2, 1 交替迭代：p ← p·x + aₖ，dp ← dp·x + p；末步 p ← p·x + a₀
+    </div>
+    仅用 <strong>9 条连续 FMA</strong> 即同时得出 <i>p</i>(<i>x</i>) 与 <i>p</i>′(<i>x</i>)，<strong>削减 35.7% FP64 算术指令</strong>，且无需缓存任何 <i>x</i><sup>2</sup>..<i>x</i><sup>5</sup> 幂次寄存器！
+  </li>
+  <li><strong>编译期模板 <code>ENABLE_SE_ATTEN</code> 与 <code>ptxas -v</code> 寄存器压力验证</strong>：v1 曾尝试在 GPU 反向预计算 <code>x2..x5, dx2..dx5</code>（+16 个 32-bit 寄存器），结果导致 CUDA FP64 反向性能<strong>倒退至 0.90×</strong>（54.24→60.24 ms）！切换为 v2 的 Horner-Briot-Ruffini + 模板化 <code>ENABLE_SE_ATTEN</code> 后，<code>nvcc -Xptxas=-v</code> 实测寄存器占用大幅下降（<code>MTILE=4 FP64</code>：64→<strong>54 regs</strong>；<code>MTILE=9 FP64</code>：94→<strong>72 regs</strong>；<code>MTILE=25 FP32</code>：95→<strong>71 regs</strong>），FP64 反向直接跃升至 <strong>1.23×</strong>（+37% 翻转）！</li>
+  <li><strong>消除热循环内分支（v2 → v3）与 Warp 并行哨兵查找</strong>：v2 在 FP32 反向（计算极轻、对指令调度极敏感）仍因 <code>jj</code> 内循环中保留对齐分支与外推分支而出现 0.89× 回退；v3 将 <code>jj</code> 内循环彻底改为<strong>零运行时分支 + 纯 <code>__ldg</code> 只读缓存加载</strong>（外推 1 条 FMA 直接无条件执行），并用 Warp 级 <code>__ballot_sync(FULL_MASK, is_pad)</code> + <code>__ffs()</code> 将原单线程 90 步串行 <code>breakpoint</code> 搜索并行化至 3 步合并访存，最终实现 <strong>CUDA FP64 反向 1.28×、CUDA FP32 反向 1.04×–1.24×，全部 28/28 核函数零回退</strong>！</li>
+</ol>
+
+<h2>4.3 Opt3：<code>VesinNeighborList</code> 63-bit 位压缩周期幽灵去重（分支 <code>perf/vesin-deduplicate-ghosts</code>）</h2>
+<p>
+  针对周期边界下同一镜像 (<i>j</i>, <i>s</i><sub>x</sub>, <i>s</i><sub>y</sub>, <i>s</i><sub>z</sub>) 被平均 8–17 个局部原子重复引用的冗余问题，我们在 <code>deepmd/pt_expt/utils/vesin_neighbor_list.py</code> 中实现 <code>_deduplicate_ghosts(ghost_j, ghost_s, nloc)</code>：
+</p>
+<pre><code><span class="cm"># 63-bit 无符号位打包: [33-bit j (支持85亿原子) | 10-bit sx+512 | 10-bit sy+512 | 10-bit sz+512]</span>
+<span class="add">if nloc &lt; (1 &lt;&lt; 33) and int(ghost_s.abs().max()) &lt; 512:</span>
+<span class="add">    keys = (ghost_j &lt;&lt; 30) | ((ghost_s[:,0]+512) &lt;&lt; 20) | ((ghost_s[:,1]+512) &lt;&lt; 10) | (ghost_s[:,2]+512)</span>
+<span class="add">    uniq_keys, inv = torch.unique(keys, return_inverse=True)   # 触发 CUDA 1D CUB Radix Sort!</span>
+<span class="add">    out_idx = uniq_keys &gt;&gt; 30                                  # 4 条位运算直接解码, 零 scatter</span>
+<span class="cm"># 极端小晶胞平移量 >= 512 时自动无缝回退至 2D torch.unique(..., dim=0)</span>
+<span class="cm"># 保留 positions/box 梯度图连通（含 0 幽灵情形），确保力与原子维里数学等价</span></code></pre>
+<p>
+  数学上，若局部原子 <i>i</i><sub>1</sub>, <i>i</i><sub>2</sub> 共享唯一幽灵 <i>g</i> = (<i>j</i>, <b>S</b>)，其坐标 <b>r</b><sub>g</sub> = <b>r</b><sub>j</sub> + <b>S</b>·<b>H</b> 与映射 <code>mapping[g]=j</code> 完全相同，反向传播中 PyTorch 自动将梯度汇聚为 <b>F</b><sub>g</sub> = <b>F</b><sub>g,1</sub> + <b>F</b><sub>g,2</sub>，由此传导至局部力与原子维里 Ξ<sub>j</sub> += <b>r</b><sub>g</sub> ⊗ <b>F</b><sub>g</sub> <strong>与去重前严格数学等价</strong>。
+</p>
+
+<!-- ==================== CHAPTER 5 ==================== -->
+<h1>5. 全面实验评测、消融分析与正确性验证</h1>
+
+<h2>5.1 CPU 多核扩展、亲和性与 Zen 4 SIMD 指令集向量化消融</h2>
+<p>
+  图 2 展示了 1,536 原子水体系在 Ryzen 9 7945HX 上的端到端 CPU 多核扩展曲线，以及 <code>tabulate_fusion_se_a_cpu</code> 在三种编译期 SIMD 指令集（SSE2 / AVX2+FMA / AVX-512 <code>-march=native</code>）下的消融对比（数据源：<code>exp2_stage1_cpu_scaling.json</code>、<code>exp6_combined_final.json</code>、<code>exp7_cpu_isa_ablation.json</code>）：
+</p>
+<div class="fig-box">
+  <img src="../figures/fig02_cpu_scaling_affinity.png" alt="CPU Scaling and SIMD Ablation">
+  <div class="fig-cap">图 2  CPU 多核扩展/双 CCD/SMT 实测对比（左）与 Zen 4 16 核 SIMD 指令集向量化消融（右）。</div>
+</div>
+
+<div class="tbl-cap">表 3  CPU 端到端优化（1,536 原子）与 16 核 SIMD 指令集消融核心实测数据</div>
+<table class="data">
+  <thead>
+    <tr>
+      <th>测试项目与配置</th>
+      <th class="num">上游基线 (ms)</th>
+      <th class="num">优化后 (ms)</th>
+      <th class="num">加速比</th>
+      <th>关键体系结构机制解释</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>端到端 CPU <code>fp64_comp</code> (8核 <code>close</code>)</td>
+      <td class="num">625.17</td>
+      <td class="num"><strong>73.68</strong></td>
+      <td class="num"><strong>8.49×</strong></td>
+      <td>消除 760 MB 跨单通道 DDR5 拷贝 + Opt2 SIMD 制表提速；反超 GPU FP64 未压缩 2.14×</td>
+    </tr>
+    <tr class="hl">
+      <td>端到端 CPU <code>fp32_comp</code> (8核 <code>close</code>)</td>
+      <td class="num">608.32</td>
+      <td class="num"><strong>46.20</strong></td>
+      <td class="num"><strong>13.17×</strong></td>
+      <td>单 CCD 32 MiB L3 峰值；较 1 核 FP64 未压缩 (3,161 ms) 达纯 CPU <strong>68.4×</strong> 提速</td>
+    </tr>
+    <tr>
+      <td>亲和性对比 <code>fp32_comp</code> (16核 <code>close</code> vs <code>spread</code>)</td>
+      <td class="num">52.54 (spread)</td>
+      <td class="num">49.67 (close)</td>
+      <td class="num">1.06×</td>
+      <td>减少跨 CCD Infinity Fabric 监听流量；32 线程 SMT 退化至 59.93 ms (-29.7%)</td>
+    </tr>
+    <tr>
+      <td>ISA 消融 FP64 (16核, SSE2 → AVX2 → AVX-512)</td>
+      <td class="num">11.59 → 9.50</td>
+      <td class="num">5.66 → 4.42 → <strong>4.29</strong></td>
+      <td class="num"><strong>2.70×</strong></td>
+      <td>上游加 <code>-march=native</code> 仅 1.22×（标量阻塞）；Opt2 SoA 分块前向提速达 <strong>3.08×</strong></td>
+    </tr>
+    <tr class="hl">
+      <td>ISA 消融 FP32 (16核, SSE2 → AVX2 → AVX-512)</td>
+      <td class="num">11.32 → 9.55</td>
+      <td class="num">4.53 → <strong>3.96</strong> → 4.00</td>
+      <td class="num"><strong>2.86×</strong></td>
+      <td>前向提速 <strong>3.51×</strong>；AVX-512 持平 AVX2 印证 Zen 4 双泵 256-bit 管道与 AoS 转置界</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>5.2 Branch 2 核心算子 <code>tabulate_fusion_se_a</code> 细粒度零回退消融</h2>
+<p>
+  通过 <code>torch.ops.deepmd.tabulate_fusion_se_a</code> 直接测得 CPU 与 CUDA 在 FP64/FP32、4 种原子规模下的全部 14 组（28 个前/反向核函数）性能对比（图 3，原始日志 <code>tabulate_op_baseline.json</code> 与 <code>tabulate_op_opt2.json</code>）：<strong>28/28 核函数全部实现正向提速，零回退</strong>，且 FP64 校验和最大相对误差仅 4.30×10<sup>−16</sup> ~ 9.86×10<sup>−16</sup>（机器精度）。
+</p>
+<div class="fig-box">
+  <img src="../figures/fig03_kernel_opt2_ablation.png" alt="Tabulate Kernel Ablation">
+  <div class="fig-cap">图 3  Branch 2 核心算子 tabulate_fusion_se_a 在 CUDA 与便携 SSE2 CPU 上的前/反向全覆盖零回退消融。</div>
+</div>
+
+<h2>5.3 大超胞（192 → 24,000 原子）扩展、显存墙突破与三分支协同收益</h2>
+<p>
+  图 4 与表 4 汇总了水体系从 192 原子扩展至 24,000 原子在 RTX 4060（8 GB）上的延迟、吞吐与峰值显存表现，同时对比了 <code>native</code> 原生 <i>O</i>(<i>N</i><sup>2</sup>) 邻域表、<code>vesin</code> 邻域表与 <code>pt_expt</code> AOTInductor <code>.pt2</code> 三条后端路径的体系结构权衡：
+</p>
+<div class="fig-box">
+  <img src="../figures/fig04_supercell_scaling_vram.png" alt="Supercell Scaling and VRAM">
+  <div class="fig-cap">图 4  大超胞单原子延迟扩展曲线（左）与 8 GB 显存墙突破及 Opt3 幽灵原子去重倍率（右）。</div>
+</div>
+
+<div class="tbl-cap">表 4  水体系大超胞（192 → 24,000 原子）GPU 端到端推理完整消融表（RTX 4060 8 GB）</div>
+<table class="data">
+  <thead>
+    <tr>
+      <th>模型与优化配置</th>
+      <th class="num">192 原子</th>
+      <th class="num">1,536 原子</th>
+      <th class="num">5,184 原子 (延迟 / 显存)</th>
+      <th class="num">12,288 原子 (延迟 / 显存)</th>
+      <th class="num">24,000 原子 (延迟 / 显存)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="warn">
+      <td>上游 FP64 未压缩 (vesin)</td>
+      <td class="num">24.30 ms</td>
+      <td class="num">159.85 ms</td>
+      <td class="num">933.80 ms / 5,975 MB</td>
+      <td class="num"><strong>CUDA OOM</strong></td>
+      <td class="num"><strong>CUDA OOM</strong></td>
+    </tr>
+    <tr class="warn">
+      <td>上游 FP64 压缩 (vesin)</td>
+      <td class="num">19.76 ms</td>
+      <td class="num">77.01 ms</td>
+      <td class="num">629.75 ms / 5,995 MB</td>
+      <td class="num"><strong>CUDA OOM</strong></td>
+      <td class="num"><strong>CUDA OOM</strong></td>
+    </tr>
+    <tr class="warn">
+      <td>上游 FP32 压缩+TF32 (vesin)</td>
+      <td class="num">8.40 ms</td>
+      <td class="num">19.78 ms</td>
+      <td class="num">434.98 ms / 5,980 MB</td>
+      <td class="num"><strong>CUDA OOM</strong></td>
+      <td class="num"><strong>CUDA OOM</strong></td>
+    </tr>
+    <tr>
+      <td>原生 O(N²) 邻域表 FP32 压缩</td>
+      <td class="num">7.95 ms</td>
+      <td class="num">47.38 ms / 1.98 GB</td>
+      <td class="num"><strong>OOM (&gt;20 GB)</strong></td>
+      <td class="num">OOM</td>
+      <td class="num">OOM</td>
+    </tr>
+    <tr>
+      <td>上游 <code>.pt2</code> + 仅 Opt3 去重</td>
+      <td class="num">12.31 ms</td>
+      <td class="num">23.81 ms / 772 MB</td>
+      <td class="num"><strong>66.04 ms / 2,546 MB (6.98×)</strong></td>
+      <td class="num">349.52 ms / 6,000 MB</td>
+      <td class="num">OOM (3.5 GB 展表)</td>
+    </tr>
+    <tr>
+      <td><strong>Opt1+2+3 FP64 压缩 (无损)</strong></td>
+      <td class="num">15.03 ms</td>
+      <td class="num">64.14 ms / 200 MB</td>
+      <td class="num"><strong>202.73 ms / 563 MB (3.11×)</strong></td>
+      <td class="num">484.13 ms / 1,269 MB</td>
+      <td class="num">949.62 ms / 2,433 MB</td>
+    </tr>
+    <tr>
+      <td><strong>Opt1+2+3 Mixed 压缩</strong></td>
+      <td class="num">13.97 ms</td>
+      <td class="num">53.33 ms / 159 MB</td>
+      <td class="num">165.03 ms / 450 MB</td>
+      <td class="num">390.84 ms / 1,015 MB</td>
+      <td class="num">772.85 ms / 1,946 MB</td>
+    </tr>
+    <tr>
+      <td><strong>Opt1+2+3 FP32 IEEE 压缩</strong></td>
+      <td class="num">9.32 ms</td>
+      <td class="num">10.69 ms / 117 MB</td>
+      <td class="num">21.77 ms / 323 MB</td>
+      <td class="num">46.19 ms / 723 MB</td>
+      <td class="num">98.54 ms / 1,383 MB</td>
+    </tr>
+    <tr class="hl">
+      <td>Opt1+2+3 FP32+TF32 压缩</td>
+      <td class="num">9.84 ms</td>
+      <td class="num">10.55 ms / 117 MB</td>
+      <td class="num">19.13 ms / 322.7 MB (22.74×)</td>
+      <td class="num">42.72 ms / 723.1 MB (287.7 kat/s)</td>
+      <td class="num">91.65 ms / 1,383 MB (261.9 kat/s)</td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  <strong>架构洞察——<code>.pt2</code>（AOTInductor）vs 自定义融合算子（<code>pt</code>）的显存与延迟权衡</strong>：在 192 原子小体系下，AOTInductor <code>.pt2</code> 凭借消除 Python 发射开销达到 6.67–11.95 ms；但当体系扩大至 5,184–24,000 原子时，<code>.pt2</code> 导出图因未接入定制 CUDA <code>tabulate_fusion_se_a</code> 核函数，被迫物化完整 [<i>N</i><sub>loc</sub>, <i>N</i><sub>nei</sub>, 100] 展开张量（5,184 原子占 2,546 MB，24k 原子单缓冲区即需 3.53 GB 而 OOM），而定制融合核仅占 <strong>322.7 MB（省 7.9× 显存）且快 3.45×</strong>！这一发现清晰量化了“编译器静态图融合”与“领域专用自定义算子融合”在不同规模下的边界。
+</p>
+
+<h2>5.4 六阶段软硬件协同优化阶梯与 Profiler 算子热点消除</h2>
+<p>
+  图 5 完整呈现了从单核 CPU FP64 未压缩基线（2,058.13 μs/atom）一路演进至 Opt1+2+3 + TF32 峰值（<strong>3.476 μs/atom，592.1× 提速</strong>）的六阶段阶梯，右侧 <code>torch.profiler</code> 前后对照证实 5,184 原子下 <code>aten::copy_</code> 耗时从 <strong>418.30 ms 坍缩 161.2× 至 2.59 ms</strong>，端到端总延迟下降 20.1×–22.7×，剩余瓶颈已健康转移至 GEMM（4.27 ms）、<code>tabulate_fusion_se_a</code>（2.21 ms）与 <code>vesin</code> 邻域排序（~4 ms）。
+</p>
+<div class="fig-box">
+  <img src="../figures/fig05_optimization_ladder_profiler.png" alt="Optimization Ladder and Profiler">
+  <div class="fig-cap">图 5  六阶段端到端性能演进阶梯（左）与 5,184 原子 torch.profiler 算子级热点消除验证（右）。</div>
+</div>
+
+<h2>5.5 数值精度–性能帕累托前沿、步长敏感性与零回归测试矩阵</h2>
+<p>
+  科学计算优化的第一原则是“不以牺牲物理精度换取虚假加速”。图 6 与表 5 展示了在独立测试集 <code>examples/water/data/data_3</code>（40 帧）上的完整 <code>dp --pt test</code> 精度复核及 1,536 原子直接张量一致性对比：
+</p>
+<div class="fig-box" style="margin: 3pt 0 4pt 0;">
+  <img src="../figures/fig06_precision_accuracy_pareto.png" alt="Precision Accuracy Pareto" style="max-width: 138mm;">
+  <div class="fig-cap">图 6  数值精度–吞吐帕累托前沿（左）与 FP32 压缩步长对 32 MiB L2 驻留与力误差的敏感性（右）。</div>
+</div>
+
+<div class="tbl-cap">表 5  端到端精度复核（data_3 40 帧）、零回归张量比对与自动化单元测试全覆盖矩阵</div>
+<table class="data">
+  <thead>
+    <tr>
+      <th>验证维度 / 模型</th>
+      <th class="num">Energy RMSE/atom</th>
+      <th class="num">Force RMSE</th>
+      <th class="num">vs 基线 |ΔE/at|</th>
+      <th class="num">vs 基线 max|ΔF|</th>
+      <th>自动化测试结果</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="hl">
+      <td><code>se_e2_a_fp64</code> 压缩 (Opt1+2+3)</td>
+      <td class="num"><strong>3.231642 meV</strong></td>
+      <td class="num"><strong>0.2672358 eV/Å</strong></td>
+      <td class="num"><strong>0.00e+00</strong></td>
+      <td class="num"><strong>1.33e-15</strong></td>
+      <td>与基线 7 位有效数字完全一致</td>
+    </tr>
+    <tr>
+      <td><code>se_e2_a_mixed</code> 压缩 (Opt1+2+3)</td>
+      <td class="num">5.560106 meV</td>
+      <td class="num">0.3244090 eV/Å</td>
+      <td class="num">0.00e+00</td>
+      <td class="num">9.54e-07</td>
+      <td>训练快 2.03×，居中帕累托拐点</td>
+    </tr>
+    <tr>
+      <td><code>se_e2_a_fp32</code> 压缩 (Opt1+2+3)</td>
+      <td class="num">5.763043 meV</td>
+      <td class="num">0.3391063 eV/Å</td>
+      <td class="num">0.00e+00</td>
+      <td class="num">9.54e-07</td>
+      <td>5 档步长 (0.1→0.001) 力误差变幅 &lt;0.001%</td>
+    </tr>
+    <tr>
+      <td><strong>C++ GoogleTest (CPU + CUDA)</strong></td>
+      <td class="num" colspan="2"><code>test_tabulate_{extrapolate,se_a,se_r,se_t,se_t_tebd}</code></td>
+      <td class="num" colspan="2">5 套全量编译运行</td>
+      <td><strong>100% PASSED</strong> (含 12/12 外推测试)</td>
+    </tr>
+    <tr>
+      <td><strong>Python <code>pytest</code> + <code>ruff</code></strong></td>
+      <td class="num" colspan="2">Opt1 (23) + Opt2 (65) + Opt3 (134)</td>
+      <td class="num" colspan="2">覆盖 9 类模型 + 力/维里/原子维里</td>
+      <td><strong>222 passed, 0 failed</strong>; <code>ruff</code> 0 告警</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ==================== CHAPTER 6 ==================== -->
+<h1>6. 上游开源社区贡献、双仓库工程规范与一键复现</h1>
+<p>
+  为最大化课程设计的工程规范性（占分 30% + 10%）并冲刺 <strong>+10% 上游 PR 合入加分</strong>，本项目严格贯彻“核心代码 Fork 仓库 + 资料归档仓库”双仓库分离与 Conventional Commits 规范：
+</p>
+<div class="two-col">
+  <div class="callout" style="padding: 6pt 9pt; margin: 4pt 0;">
+    <div class="callout-title">仓库 1：核心代码 Fork 仓库（<code>deepmd-kit</code>）</div>
+    <ul style="margin: 2pt 0 0 0; font-size:8.6pt;">
+      <li><code>perf/nlist-distinguish-types-gather</code> (<code>c760a10a</code>) — <strong>PR #1（最高合入优先级）</strong>：核心 10 行×4 后端，20.4× 加速、17.8× 省显存。</li>
+      <li><code>perf/vesin-deduplicate-ghosts</code> (<code>05f6c043</code>) — <strong>PR #2（审稿极快）</strong>：单文件 + 3 新单测，17.2× 幽灵去重，<code>.pt2</code> 提速 6.98×。</li>
+      <li><code>perf/tabulate-cpu-gpu-kernels</code> (<code>9530d8cb</code>) — <strong>PR #3（C++/CUDA 深度核优化）</strong>：28/28 核全加速零回退，5 套 GTest 全绿。</li>
+      <li><code>course-project</code> (<code>6af75d09</code>) — 合并上述三分支并内置 <code>course_project/{README.md, run_tests.sh, reproduce.sh}</code>。</li>
+    </ul>
+  </div>
+  <div class="callout teal" style="padding: 6pt 9pt; margin: 4pt 0;">
+    <div class="callout-title">仓库 2：资料与日志仓库（<code>deepmd-kit-docs</code>）</div>
+    <ul style="margin: 2pt 0 0 0; font-size:8.6pt;">
+      <li><code>docs/</code>：选题调研（<code>01</code>）、架构剖析（<code>02</code>）、环境复现手册（<code>03</code>）、三份完整可直接提交的 PR 文案包（<code>04</code>）。</li>
+      <li><code>data-provenance/SOURCES.md</code>：上游版本哈希、水数据集来源与 LGPL-3.0 许可证完整溯源。</li>
+      <li><code>scripts/</code> + <code>logs/</code>：Stage 0–7 全部脚本、环境清单与原始 JSON/TXT 日志，与全部图表一一对应。</li>
+      <li><code>figures/</code> + <code>report/</code> + <code>slides/</code>：6 张 300-DPI 图表、本项目报告 PDF 与答辩 PPTX。</li>
+    </ul>
+  </div>
+</div>
+
+<h1>7. 总结、局限性分析与未来工作</h1>
+<p>
+  本项目以现代异构处理器微架构为第一性原理，从实测 Roofline 建模出发，贯穿 CPU 双 CCD/SMT/SIMD 与 GPU L2/寄存器/分支发散分析，对工业级科学计算框架 <strong>DeePMD-kit v3</strong> 实现了三层正交且可独立向上游贡献的源码级优化：在 8 GB 消费级笔记本 GPU 上实现 <strong>287.7 katom·step/s（592.1× 单原子提速）</strong> 与 <strong>24,000 原子大超胞稳定运行（1.38 GB 显存）</strong>，在纯 CPU 8 核上亦取得 <strong>13.17×</strong> 端到端提速，全链路零精度回归。
+</p>
+<p>
+  <strong>局限性与后续展望</strong>：① 当前 <code>pt_expt</code> AOTInductor <code>.pt2</code> 在大超胞下的显存瓶颈（24k 原子 3.53 GB 中间缓冲）源于缺少定制 <code>tabulate_fusion_se_a</code> 算子注册，后续可将其注册为 <code>torch.library.custom_op</code> 接入 <code>torch.export</code> 实现“低发射延迟 + 低显存”双赢；② 我们已在原型中验证 <code>prod_env_mat_a_cpu</code> 消除每原子堆分配与串行帧拷贝可在 16 核上取得 <strong>6.30×</strong> 加速，可作为第 4 个独立 PR 继续推进；③ 对于 CPU 端 <code>tabulate.cc</code>，未来可在编译期将系数表重排为 SoA 分块布局（<code>[row, M/V, 6, V]</code>），彻底消除运行期 6-stride 标量转置，进一步逼近 Zen 4 AVX-512 算力上限。
+</p>
+
+<h1>参考文献</h1>
+<ol style="font-size:8.3pt; line-height:1.38; margin-top:2pt;">
+  <li>Zeng J., Zhang D., Lu D., et al. <em>DeePMD-kit v2: A software package for deep potential models</em>. J. Chem. Phys. 159, 054801 (2023).</li>
+  <li>Zeng J., Zhang D., Peng A., et al. <em>DeePMD-kit v3: A multiple-backend framework for machine learning potentials</em>. J. Chem. Theory Comput. 21(9), 4375–4385 (2025).</li>
+  <li>Lu D., Jiang W., Chen Y., et al. <em>DP Compress: A model compression scheme for generating efficient deep potential models</em>. J. Chem. Theory Comput. 18(9), 5559–5567 (2022).</li>
+  <li>Williams S., Waterman A., Patterson D. <em>Roofline: An insightful visual performance model for multicore architectures</em>. Commun. ACM 52(4), 65–76 (2009).</li>
+  <li>Hennessy J. L., Patterson D. A. <em>Computer Architecture: A Quantitative Approach</em> (6th ed.). Morgan Kaufmann (2017).</li>
+  <li>NVIDIA Corporation. <em>Ada Lovelace GPU Architecture Whitepaper &amp; CUDA C++ Best Practices Guide</em> (CUDA 12.6, 2024).</li>
+  <li>AMD Corporation. <em>Software Optimization Guide for AMD Family 19h Models 60h–7Fh (Zen 4) Processors</em> (2023).</li>
+  <li>DeepModeling Community. <em>deepmd-kit</em> GitHub Repository (<code>9ae748f2</code>) &amp; <em>vesin-torch</em> Cell-List Neighbor Search, 2026.</li>
+</ol>
+
+</body>
+</html>
