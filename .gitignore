@@ -1,0 +1,26 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+
+# Python / Build / LaTeX temp
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Large binary weights / temporary profiling captures (keep summary JSON/CSV & plots)
+*.pth
+*.pt
+*.pt2
+*.pb
+*.nsys-rep
+*.ncu-rep
+*.sqlite
