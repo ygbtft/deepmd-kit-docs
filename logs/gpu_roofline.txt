@@ -1,0 +1,24 @@
+=== GPU ROOFLINE CALIBRATION ===
+Device: NVIDIA GeForce RTX 4060 Laptop GPU
+Compute Capability: sm_89
+SM Count: 24, VRAM: 8.00 GiB
+L2 Cache Size: 32.0 MiB
+PyTorch: 2.13.0+cu126, CUDA: 12.6
+
+[1] GPU Memory Hierarchy Bandwidth Sweep (FP32 Triad):
+  footprint=   1 MiB :    69.99 GB/s
+  footprint=   4 MiB :   197.65 GB/s
+  footprint=   8 MiB :   447.81 GB/s
+  footprint=  16 MiB :   758.28 GB/s
+  footprint=  24 MiB :  1000.14 GB/s
+  footprint=  36 MiB :   199.35 GB/s
+  footprint=  64 MiB :   197.45 GB/s
+  footprint= 128 MiB :   210.25 GB/s
+  footprint= 384 MiB :   212.65 GB/s
+
+[2] Sustained GEMM Compute Ceiling (TFLOP/s):
+  FP64 (IEEE)        :   222.69 GFLOP/s (0.223 TFLOP/s)
+  FP32 (IEEE CUDA)   :  7673.47 GFLOP/s (7.673 TFLOP/s)
+  FP32 (TF32 Tensor) : 14795.57 GFLOP/s (14.796 TFLOP/s)
+  FP16 (Tensor Core) : 30722.59 GFLOP/s (30.723 TFLOP/s)
+  BF16 (Tensor Core) : 31203.02 GFLOP/s (31.203 TFLOP/s)

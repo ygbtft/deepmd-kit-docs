@@ -17,13 +17,17 @@
 
 ### 1.2 GPU 侧：NVIDIA GeForce RTX 4060 Laptop（Ada Lovelace AD107, `sm_89`）
 
-> 精确 GPU 实测屋顶值将在 `dp3-pt` CUDA 环境就绪后由实测脚本补充并写入 `logs/gpu_roofline.txt`。
+通过 [bench_gpu_roofline.py](../scripts/bench_gpu_roofline.py)（PyTorch `2.13.0+cu126`，原始日志见 [gpu_roofline.txt](../logs/gpu_roofline.txt)）实测本机 RTX 4060 Laptop 真实硬件天花板：
 
-| 硬件特性 | 架构参数 | 对 DeePMD-kit 的关键影响 |
-| :--- | :--- | :--- |
-| **SM / Tensor Core / L2** | 24 SM (3,072 CUDA Cores)，4th Gen Tensor Core，**24 MB 超大 L2 Cache** | 压缩态五次多项式查找表（~6–12 MB）可**整体常驻 L2 缓存**，大幅缓解 GDDR6 带宽压力 |
-| **FP32 / TF32 算力 vs FP64 算力** | FP32 ~14.5 TFLOPS；**FP64 仅 ~0.23 TFLOPS（1:64 消费级比例）** | **核心发现**：DeePMD-kit 传统默认 `float64` 会撞上 RTX 4060 的 **0.23 TFLOPS 算力天花板**——理论 FP64 算力甚至不到同机 16 核 Zen 4 CPU（实测 **0.97 TFLOPS**）的四分之一！ |
-| **显存容量与带宽** | 8 GB GDDR6（128-bit，理论 256 GB/s） | 约 10× 于本机单通道 DDR5 带宽；8 GB 容量决定未压缩大扩胞体系的显存上限 |
+| 层次 / 指标 | 实测值 | 体系结构解读 |
+| :--- | :---: | :--- |
+| **SM / 显存 / L2 Cache** | 24 SM，8.00 GiB GDDR6，**32.0 MiB 超大 L2 Cache** | Ada 架构 32 MiB L2 使压缩态五次多项式查找表（~1–16 MB）可**整体常驻 L2 缓存** |
+| **L2 Cache 持续带宽（24 MiB 工作集）** | **1,000.14 GB/s** | 突破 **1 TB/s**，与 36 MiB（199.35 GB/s）之间存在 **5.0× L2→GDDR6 带宽悬崖** |
+| **GDDR6 显存持续带宽（384 MiB）** | **212.65 GB/s** | 约为本机单通道 DDR5（23.73 GB/s）的 **8.96×** |
+| **持续 FP64 峰值（IEEE）** | **222.69 GFLOP/s（0.223 TFLOP/s）** | **核心发现**：受消费级 1:64 限制，RTX 4060 实测 FP64 算力仅为同机 16 核 Zen 4 CPU（**966.62 GFLOP/s**）的 **23.0%（慢 4.34×）**！ |
+| **持续 FP32 峰值（IEEE / TF32 Tensor）** | **7.673 / 14.796 TFLOP/s** | 分别是本机 GPU FP64 的 **34.5× / 66.4×**，是 16 核 CPU FP32 的 **5.23× / 10.08×** |
+| **持续 FP16 / BF16 Tensor Core 峰值** | **30.723 / 31.203 TFLOP/s** | 混合精度/半精度算力超过 GPU FP64 的 **138×** |
+| **GPU Roofline 脊点（GDDR6）** | **FP64: 1.05 FLOP/B**；FP32: 36.1 / TF32: 69.6 FLOP/B | FP64 脊点低至 **1.05 FLOP/B**，导致默认 FP64 下几乎所有非平凡算子都在 GPU 撞死在 FP64 算力屋顶 |
 
 ---
 
