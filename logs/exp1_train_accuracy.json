@@ -1,0 +1,175 @@
+{
+  "steps": 1500,
+  "models": {
+    "se_e2_a_fp64": {
+      "descriptor_precision": "float64",
+      "fitting_precision": "float64",
+      "train_wall_s": null,
+      "train_steps_per_s": null,
+      "model_size_mb": 7.884,
+      "test_metrics": {
+        "energy_rmse_eV": 0.6204753,
+        "energy_rmse_per_atom_eV": 0.003231642,
+        "force_rmse_eV_A": 0.2672358,
+        "energy_mae_per_atom_eV": 0.002339222,
+        "force_mae_eV_A": 0.2071662
+      }
+    },
+    "se_e2_a_mixed": {
+      "descriptor_precision": "float32",
+      "fitting_precision": "float64",
+      "train_wall_s": null,
+      "train_steps_per_s": null,
+      "model_size_mb": 7.827,
+      "test_metrics": {
+        "energy_rmse_eV": 1.067614,
+        "energy_rmse_per_atom_eV": 0.005560487,
+        "force_rmse_eV_A": 0.3244092,
+        "energy_mae_per_atom_eV": 0.004389266,
+        "force_mae_eV_A": 0.2536407
+      }
+    },
+    "se_e2_a_fp32": {
+      "descriptor_precision": "float32",
+      "fitting_precision": "float32",
+      "train_wall_s": null,
+      "train_steps_per_s": null,
+      "model_size_mb": 4.007,
+      "test_metrics": {
+        "energy_rmse_eV": 1.10662,
+        "energy_rmse_per_atom_eV": 0.005763645,
+        "force_rmse_eV_A": 0.3391076,
+        "energy_mae_per_atom_eV": 0.004529817,
+        "force_mae_eV_A": 0.2651265
+      }
+    }
+  },
+  "train_throughput": {
+    "cpu_16t_fp64": {
+      "steps": 200,
+      "proc_wall_s": 31.437,
+      "train_wall_s": 31.437,
+      "steps_per_s": 6.362
+    },
+    "cpu_16t_fp32": {
+      "steps": 200,
+      "proc_wall_s": 21.13,
+      "train_wall_s": 21.13,
+      "steps_per_s": 9.465
+    },
+    "gpu_fp64": {
+      "steps": 200,
+      "proc_wall_s": 16.618,
+      "train_wall_s": 16.618,
+      "steps_per_s": 12.035
+    },
+    "gpu_mixed": {
+      "steps": 200,
+      "proc_wall_s": 11.982,
+      "train_wall_s": 11.982,
+      "steps_per_s": 16.691
+    },
+    "gpu_fp32": {
+      "steps": 200,
+      "proc_wall_s": 11.951,
+      "train_wall_s": 11.951,
+      "steps_per_s": 16.735
+    },
+    "gpu_pt_expt_fp32_eager": {
+      "steps": 200,
+      "proc_wall_s": 9.456,
+      "train_wall_s": 9.456,
+      "steps_per_s": 21.15
+    },
+    "gpu_pt_expt_fp32_compile": {
+      "steps": 200,
+      "proc_wall_s": 37.663,
+      "train_wall_s": 37.663,
+      "steps_per_s": 5.31
+    }
+  },
+  "compression_sweep": [
+    {
+      "base_model": "se_e2_a_fp64",
+      "stride": 0.01,
+      "compress_time_s": 5.771,
+      "file_size_mb": 28.027,
+      "test_metrics": {
+        "energy_rmse_eV": 0.6204753,
+        "energy_rmse_per_atom_eV": 0.003231642,
+        "force_rmse_eV_A": 0.2672358,
+        "energy_mae_per_atom_eV": 0.002339222,
+        "force_mae_eV_A": 0.2071662
+      }
+    },
+    {
+      "base_model": "se_e2_a_fp32",
+      "stride": 0.1,
+      "compress_time_s": 5.597,
+      "file_size_mb": 5.015,
+      "test_metrics": {
+        "energy_rmse_eV": 1.106595,
+        "energy_rmse_per_atom_eV": 0.005763515,
+        "force_rmse_eV_A": 0.3391079,
+        "energy_mae_per_atom_eV": 0.004529674,
+        "force_mae_eV_A": 0.2651268
+      }
+    },
+    {
+      "base_model": "se_e2_a_fp32",
+      "stride": 0.05,
+      "compress_time_s": 5.531,
+      "file_size_mb": 6.022,
+      "test_metrics": {
+        "energy_rmse_eV": 1.106594,
+        "energy_rmse_per_atom_eV": 0.005763513,
+        "force_rmse_eV_A": 0.3391081,
+        "energy_mae_per_atom_eV": 0.004529673,
+        "force_mae_eV_A": 0.265127
+      }
+    },
+    {
+      "base_model": "se_e2_a_fp32",
+      "stride": 0.01,
+      "compress_time_s": 5.527,
+      "file_size_mb": 14.079,
+      "test_metrics": {
+        "energy_rmse_eV": 1.106503,
+        "energy_rmse_per_atom_eV": 0.005763039,
+        "force_rmse_eV_A": 0.3391064,
+        "energy_mae_per_atom_eV": 0.004529129,
+        "force_mae_eV_A": 0.265126
+      }
+    },
+    {
+      "base_model": "se_e2_a_fp32",
+      "stride": 0.005,
+      "compress_time_s": 5.464,
+      "file_size_mb": 24.15,
+      "test_metrics": {
+        "energy_rmse_eV": 1.106503,
+        "energy_rmse_per_atom_eV": 0.005763038,
+        "force_rmse_eV_A": 0.3391063,
+        "energy_mae_per_atom_eV": 0.004529125,
+        "force_mae_eV_A": 0.2651244
+      }
+    },
+    {
+      "base_model": "se_e2_a_fp32",
+      "stride": 0.001,
+      "compress_time_s": 5.889,
+      "file_size_mb": 104.716,
+      "test_metrics": {
+        "energy_rmse_eV": 1.105498,
+        "energy_rmse_per_atom_eV": 0.0057578,
+        "force_rmse_eV_A": 0.3391042,
+        "energy_mae_per_atom_eV": 0.004523025,
+        "force_mae_eV_A": 0.2651306
+      }
+    }
+  ],
+  "pt_expt_export": {
+    "uncompressed_mb": 27.76,
+    "compressed_mb": 78.529
+  }
+}
