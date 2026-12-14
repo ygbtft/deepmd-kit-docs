@@ -11,8 +11,8 @@
 
 ## PR #1（最高优先级）：Eliminate $O(N_{\text{loc}} \cdot N_{\text{all}})$ `atype` tiling in `nlist_distinguish_types`
 
-- **分支**：`perf/nlist-distinguish-types-gather`（commit `c760a10a`）
-- **状态**：代码、单测、Lint、基准测试全部就绪（待推送至个人 GitHub Fork 并创建上游 PR）
+- **分支**：[`perf/nlist-distinguish-types-gather`](https://github.com/ygbtft/deepmd-kit/tree/perf/nlist-distinguish-types-gather)（commit `c760a10a`）
+- **状态**：已推送至 Fork [`ygbtft/deepmd-kit`](https://github.com/ygbtft/deepmd-kit)，代码、单测、Lint、基准全部就绪 → [点击直达发起 PR #1](https://github.com/deepmodeling/deepmd-kit/compare/master...ygbtft:deepmd-kit:perf/nlist-distinguish-types-gather)
 - **PR Title**：
   ```text
   perf(nlist): eliminate O(nloc * nall) atype tiling in nlist_distinguish_types
@@ -61,8 +61,8 @@ tmp_atype = torch.gather(
 
 ## PR #2（高性价比、审稿极快）：Deduplicate periodic `(j, shift)` ghost atoms in `VesinNeighborList`
 
-- **分支**：`perf/vesin-deduplicate-ghosts`（commit `05f6c043`）
-- **状态**：代码、单测、Lint、基准测试全部就绪
+- **分支**：[`perf/vesin-deduplicate-ghosts`](https://github.com/ygbtft/deepmd-kit/tree/perf/vesin-deduplicate-ghosts)（commit `05f6c043`）
+- **状态**：已推送至 Fork [`ygbtft/deepmd-kit`](https://github.com/ygbtft/deepmd-kit)，代码、单测、Lint、基准全部就绪 → [点击直达发起 PR #2](https://github.com/deepmodeling/deepmd-kit/compare/master...ygbtft:deepmd-kit:perf/vesin-deduplicate-ghosts)
 - **PR Title**：
   ```text
   perf(pt-expt): deduplicate periodic (j, shift) ghost atoms in VesinNeighborList
@@ -97,8 +97,8 @@ This PR adds `_deduplicate_ghosts(ghost_j, ghost_s, nloc)`:
 
 ## PR #3（核心 C++/CUDA 算子深度优化）：Optimize `tabulate_fusion_se_a` CPU SIMD & CUDA kernels
 
-- **分支**：`perf/tabulate-cpu-gpu-kernels`（commit `9530d8cb`）
-- **状态**：代码、5 套 C++ GoogleTest（CPU+CUDA）、65 项 Python 测试、28/28 核函数基准全部通过
+- **分支**：[`perf/tabulate-cpu-gpu-kernels`](https://github.com/ygbtft/deepmd-kit/tree/perf/tabulate-cpu-gpu-kernels)（commit `9530d8cb`）
+- **状态**：已推送至 Fork [`ygbtft/deepmd-kit`](https://github.com/ygbtft/deepmd-kit)，5 套 C++ GoogleTest（CPU+CUDA）+ 65 项 Python 测试 + 28/28 核函数基准全过 → [点击直达发起 PR #3](https://github.com/deepmodeling/deepmd-kit/compare/master...ygbtft:deepmd-kit:perf/tabulate-cpu-gpu-kernels)
 - **PR Title**：
   ```text
   perf(tabulate): optimize se_a CPU SIMD tiling and GPU Horner/zero-delta kernels
@@ -140,14 +140,22 @@ Optimizes the `tabulate_fusion_se_a` forward and backward kernels on both CPU (`
 
 ---
 
-## 推送至个人 GitHub Fork 并发起 PR 的两步命令
+## GitHub 远端推送与一键发起上游 PR
 
-当您在 GitHub 上 Fork `https://github.com/deepmodeling/deepmd-kit` 后（假设您的 Fork 地址为 `https://github.com/<YOUR_USER>/deepmd-kit.git`），在 WSL2 中执行：
+本项目的核心代码 Fork 仓库与资料仓库均已按照标准开源双仓协作规范推送至个人 GitHub（`ygbtft`）：
+
+- **核心代码 Fork 仓库（`origin`）**：<https://github.com/ygbtft/deepmd-kit>（`upstream` 保持指向 <https://github.com/deepmodeling/deepmd-kit>）
+- **资料与日志仓库**：<https://github.com/ygbtft/deepmd-kit-docs>
+
+三个独立优化分支均已基于上游 `master`（`9ae748f200b718681475da38aea924f68ffd03ab`）纯净推送，在浏览器中点击以下链接即可直接发起对应 Pull Request（复制粘贴上方 PR Title 与 Body）：
+
+1. **PR #1（最高合入优先级）**：<https://github.com/deepmodeling/deepmd-kit/compare/master...ygbtft:deepmd-kit:perf/nlist-distinguish-types-gather>
+2. **PR #2（审稿极快）**：<https://github.com/deepmodeling/deepmd-kit/compare/master...ygbtft:deepmd-kit:perf/vesin-deduplicate-ghosts>
+3. **PR #3（C++/CUDA 核心算子深度优化）**：<https://github.com/deepmodeling/deepmd-kit/compare/master...ygbtft:deepmd-kit:perf/tabulate-cpu-gpu-kernels>
+
+后续若需同步上游最新提交，按标准 Fork 工作流执行：
 
 ```bash
-cd ~/deepmd-project/deepmd-kit
-git remote add origin https://github.com/<YOUR_USER>/deepmd-kit.git
-git push -u origin perf/nlist-distinguish-types-gather perf/vesin-deduplicate-ghosts perf/tabulate-cpu-gpu-kernels course-project
+git fetch upstream
+git checkout master && git merge --ff-only upstream/master && git push origin master
 ```
-
-随后在 GitHub 网页端分别对三个独立优化分支点击 **Compare & pull request** 指向 `deepmodeling/deepmd-kit:master`，粘贴上方准备好的 PR Title 与 Body 即可！

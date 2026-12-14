@@ -1,7 +1,8 @@
 # 面向现代异构微架构的 DeePMD-kit v3 深度性能优化与体系结构分析（资料仓库）
 
 > **四川大学网络空间安全学院《计算机组成与体系结构》课程设计**  
-> 选题方向 (5) 机器学习势能面 · 独立完成（1 人组，个人贡献系数 `1.0`） · 2026 年 12 月
+> 选题方向 (5) 机器学习势能面 · 独立完成（1 人组，个人贡献系数 `1.0`） · 2026 年 12 月  
+> **核心代码 Fork 仓库**：<https://github.com/ygbtft/deepmd-kit> · **本资料仓库**：<https://github.com/ygbtft/deepmd-kit-docs>
 
 ---
 
@@ -25,19 +26,19 @@
 
 本项目严格遵循课程**“两个 Git 仓库（核心代码 Fork 仓库 + 资料日志仓库）”**及 Conventional Commits 工程规范：
 
-### 2.1 仓库一：核心代码 Fork 仓库（WSL2 `~/deepmd-project/deepmd-kit`）
+### 2.1 仓库一：核心代码 Fork 仓库（[`ygbtft/deepmd-kit`](https://github.com/ygbtft/deepmd-kit)）
 基于上游 [`deepmodeling/deepmd-kit`](https://github.com/deepmodeling/deepmd-kit) `master` @ `9ae748f200b718681475da38aea924f68ffd03ab`（`v3.2.2.dev20+g9ae748f20`，LGPL-3.0，无 CLA/DCO）：
 
-| 分支名称 | Commit SHA | 定位与优化摘要 | 自动化测试 |
+| 分支名称 | Commit SHA | 定位与优化摘要（含上游 PR 发起链接） | 自动化测试 |
 | :--- | :--- | :--- | :--- |
-| **`perf/nlist-distinguish-types-gather`** | `c760a10a` | **PR #1（最高合入优先级）**：全四后端 (`pt`/`dpmodel`/`pd`/`jax`) 将 $O(N_{\text{loc}}\cdot N_{\text{all}})$ `tile` 显存炸弹重构为 $O(N_{\text{loc}}\cdot N_{\text{nei}})$ 展平 2D gather（5,184 at **20.41×** 提速、**17.79×** 降显存） | `pytest`: **23 passed** (含 `torch.jit.script` & `nall=200k` 防 OOM 单测) · `ruff` 0 告警 |
-| **`perf/vesin-deduplicate-ghosts`** | `05f6c043` | **PR #2（纯 Python、审稿极快）**：`VesinNeighborList` 63-bit 1D 位打包键 + CUDA Radix Sort 去重周期幽灵 `(j, s)`（大平移量自动回退 2D，严格保留坐标/晶胞自动微分图），幽灵压缩 **8.2×–17.2×**，`.pt2` 提速 **6.98×** | `pytest`: **134 passed** (覆盖 9 类模型 + 能量/力/维里/原子维里 + 3 项新增单测) · `ruff` 0 告警 |
-| **`perf/tabulate-cpu-gpu-kernels`** | `9530d8cb` | **PR #3（C++/CUDA 深度微架构优化）**：CPU 零外推跳过 + OpenMP 首触并行清零 + 编译期模板 + `V=4/8` 64B 对齐 SoA 寄存器分块（精确 Horner 尾部防护）；GPU 零外推快路径 + Horner-Briot-Ruffini 9-FMA 联合求值（降寄存器 8–24 个）+ 无分支 `__ldg` + Warp `__ballot_sync` 哨兵扫描 | **5 套 C++ GoogleTest (CPU+CUDA) 100% PASS** (含 12/12 外推单测) + **65 项 Python pytest 100% PASS** |
-| **`course-project`** | `75ec1ef6` | 零冲突合并上述 3 个分支，并内置 `course_project/{README.md, run_tests.sh, reproduce.sh}` 一键验证与复现套件 | 全套合并零冲突、全指标复测通过 |
+| [**`perf/nlist-distinguish-types-gather`**](https://github.com/ygbtft/deepmd-kit/tree/perf/nlist-distinguish-types-gather) | `c760a10a` | **PR #1（最高合入优先级）** · [Compare & PR](https://github.com/deepmodeling/deepmd-kit/compare/master...ygbtft:deepmd-kit:perf/nlist-distinguish-types-gather)：全四后端 (`pt`/`dpmodel`/`pd`/`jax`) 将 $O(N_{\text{loc}}\cdot N_{\text{all}})$ `tile` 显存炸弹重构为 $O(N_{\text{loc}}\cdot N_{\text{nei}})$ 展平 2D gather（5,184 at **20.41×** 提速、**17.79×** 降显存） | `pytest`: **23 passed** (含 `torch.jit.script` & `nall=200k` 防 OOM 单测) · `ruff` 0 告警 |
+| [**`perf/vesin-deduplicate-ghosts`**](https://github.com/ygbtft/deepmd-kit/tree/perf/vesin-deduplicate-ghosts) | `05f6c043` | **PR #2（纯 Python、审稿极快）** · [Compare & PR](https://github.com/deepmodeling/deepmd-kit/compare/master...ygbtft:deepmd-kit:perf/vesin-deduplicate-ghosts)：`VesinNeighborList` 63-bit 1D 位打包键 + CUDA Radix Sort 去重周期幽灵 `(j, s)`（大平移量自动回退 2D，严格保留坐标/晶胞自动微分图），幽灵压缩 **8.2×–17.2×**，`.pt2` 提速 **6.98×** | `pytest`: **134 passed** (覆盖 9 类模型 + 能量/力/维里/原子维里 + 3 项新增单测) · `ruff` 0 告警 |
+| [**`perf/tabulate-cpu-gpu-kernels`**](https://github.com/ygbtft/deepmd-kit/tree/perf/tabulate-cpu-gpu-kernels) | `9530d8cb` | **PR #3（C++/CUDA 深度微架构优化）** · [Compare & PR](https://github.com/deepmodeling/deepmd-kit/compare/master...ygbtft:deepmd-kit:perf/tabulate-cpu-gpu-kernels)：CPU 零外推跳过 + OpenMP 首触并行清零 + 编译期模板 + `V=4/8` 64B 对齐 SoA 寄存器分块（精确 Horner 尾部防护）；GPU 零外推快路径 + Horner-Briot-Ruffini 9-FMA 联合求值（降寄存器 8–24 个）+ 无分支 `__ldg` + Warp `__ballot_sync` 哨兵扫描 | **5 套 C++ GoogleTest (CPU+CUDA) 100% PASS** (含 12/12 外推单测) + **65 项 Python pytest 100% PASS** |
+| [**`course-project`**](https://github.com/ygbtft/deepmd-kit/tree/course-project) | `ff7e161e` | 零冲突合并上述 3 个分支，并内置 `course_project/{README.md, run_tests.sh, reproduce.sh}` 一键验证与复现套件 | 全套合并零冲突、`run_tests.sh` 实跑全绿 |
 
-> 三份可直接复制到 GitHub 的完整 PR 标题、正文、实测数据表与推送命令见 [docs/04-upstream-pr-packages.md](docs/04-upstream-pr-packages.md)。
+> 三份可直接复制到 GitHub 的完整 PR 标题、正文、实测数据表与推送记录见 [docs/04-upstream-pr-packages.md](docs/04-upstream-pr-packages.md)。
 
-### 2.2 仓库二：资料、数据溯源、日志与报告仓库（本仓库 `deepmd-kit-docs`）
+### 2.2 仓库二：资料、数据溯源、日志与报告仓库（[`ygbtft/deepmd-kit-docs`](https://github.com/ygbtft/deepmd-kit-docs)）
 
 ```text
 deepmd-kit-docs/
