@@ -204,6 +204,7 @@ def main():
     parser.add_argument("--profile", action="store_true")
     parser.add_argument("--tag", type=str, default="baseline")
     parser.add_argument("--out", type=str)
+    parser.add_argument("--skip-stage1", action="store_true")
     args = parser.parse_args()
 
     if args.worker:
@@ -235,36 +236,37 @@ def main():
     }
 
     # --- Stage 1: CPU Thread Scaling & Affinity (rep=2 -> 1536 atoms) ---
-    print("\n=== STAGE 1: CPU Thread Scaling & Affinity (1,536 atoms) ===")
-    for model_label, mpath in [
-        ("fp64_uncomp", fp64_m),
-        ("fp32_uncomp", fp32_m),
-        ("fp64_comp", fp64_comp),
-        ("fp32_comp", fp32_comp),
-    ]:
-        if not mpath.exists():
-            continue
-        threads_list = [1, 2, 4, 8, 16, 32] if model_label in ("fp64_uncomp", "fp32_comp") else [1, 8, 16]
-        for nt in threads_list:
-            binds = ["close", "spread"] if (nt == 8 and model_label == "fp32_comp") else ["close"]
-            for bind in binds:
-                env_x = {
-                    "OMP_NUM_THREADS": str(nt),
-                    "MKL_NUM_THREADS": str(nt),
-                    "DP_INTRA_OP_PARALLELISM_THREADS": str(nt),
-                    "OMP_PROC_BIND": bind,
-                    "OMP_PLACES": "cores",
-                }
-                iters = 5 if (nt <= 2 and "uncomp" in model_label) else 10
-                r = run_worker_subprocess(mpath, rep=2, nframes=1, device="cpu", warmup=2, iters=iters, env_extra=env_x)
-                r["label"] = model_label
-                r["threads"] = nt
-                r["omp_proc_bind"] = bind
-                all_results["stage1_cpu_scaling"].append(r)
-                print(f"  CPU {model_label:12s} nt={nt:2d} bind={bind:6s} -> {r.get('median_ms')} ms ({r.get('us_per_atom')} us/atom)")
+    if not args.skip_stage1:
+        print("\n=== STAGE 1: CPU Thread Scaling & Affinity (1,536 atoms) ===")
+        for model_label, mpath in [
+            ("fp64_uncomp", fp64_m),
+            ("fp32_uncomp", fp32_m),
+            ("fp64_comp", fp64_comp),
+            ("fp32_comp", fp32_comp),
+        ]:
+            if not mpath.exists():
+                continue
+            threads_list = [1, 2, 4, 8, 16, 32] if model_label in ("fp64_uncomp", "fp32_comp") else [1, 8, 16]
+            for nt in threads_list:
+                binds = ["close", "spread"] if (nt == 8 and model_label == "fp32_comp") else ["close"]
+                for bind in binds:
+                    env_x = {
+                        "OMP_NUM_THREADS": str(nt),
+                        "MKL_NUM_THREADS": str(nt),
+                        "DP_INTRA_OP_PARALLELISM_THREADS": str(nt),
+                        "OMP_PROC_BIND": bind,
+                        "OMP_PLACES": "cores",
+                    }
+                    iters = 5 if (nt <= 2 and "uncomp" in model_label) else 10
+                    r = run_worker_subprocess(mpath, rep=2, nframes=1, device="cpu", warmup=2, iters=iters, env_extra=env_x)
+                    r["label"] = model_label
+                    r["threads"] = nt
+                    r["omp_proc_bind"] = bind
+                    all_results["stage1_cpu_scaling"].append(r)
+                    print(f"  CPU {model_label:12s} nt={nt:2d} bind={bind:6s} -> {r.get('median_ms')} ms ({r.get('us_per_atom')} us/atom)")
 
-    # --- Stage 2: CPU vs GPU Heterogeneity & Precision Pareto (rep=2 -> 1,536 atoms & rep=3 -> 5,184 atoms) ---
-    print("\n=== STAGE 2: GPU Precision & Compression Matrix (1,536 & 5,184 atoms) ===")
+    # --- Stage 2: CPU vs GPU Heterogeneity & Precision Pareto (rep=1 -> 192 & rep=2 -> 1,536 & rep=3 -> 5,184 atoms) ---
+    print("\n=== STAGE 2: GPU Precision & Compression Matrix (192, 1,536 & 5,184 atoms) ===")
     gpu_cases = [
         ("gpu_fp64_uncomp", fp64_m, False),
         ("gpu_mixed_uncomp", mixed_m, False),
@@ -274,7 +276,7 @@ def main():
         ("gpu_fp32_ieee_comp", fp32_comp, False),
         ("gpu_fp32_tf32_comp", fp32_comp, True),
     ]
-    for rep in [2, 3]:
+    for rep in [1, 2, 3]:
         for label, mpath, tf32 in gpu_cases:
             if not mpath.exists():
                 continue
@@ -284,7 +286,10 @@ def main():
             if "profiler_top15_cuda" in r:
                 all_results["profiler_breakdowns"][label] = r.pop("profiler_top15_cuda")
             all_results["stage2_precision_hetero"].append(r)
-            print(f"  GPU rep={rep} ({r.get('natoms'):5d} at) {label:22s} -> {r.get('median_ms')} ms ({r.get('us_per_atom')} us/at, VRAM={r.get('peak_vram_mb')} MB)")
+            if "error" in r:
+                print(f"  GPU rep={rep} ({192*rep**3:5d} at) {label:22s} -> ERROR: {r['error'].splitlines()[-1][:100]}")
+            else:
+                print(f"  GPU rep={rep} ({r['natoms']:5d} at) {label:22s} -> {r['median_ms']} ms ({r['us_per_atom']} us/at, VRAM={r['peak_vram_mb']} MB)")
 
     # --- Stage 3: Compression Stride Sweep & RTX 4060 32 MiB L2 Residency (rep=3 -> 5,184 atoms) ---
     print("\n=== STAGE 3: Compression Stride Sweep (5,184 atoms on RTX 4060) ===")
@@ -296,7 +301,7 @@ def main():
         r_gpu["stride"] = stride
         r_gpu["file_size_mb"] = round(mpath.stat().st_size / 1024**2, 3)
         all_results["stage3_stride_sweep"].append(r_gpu)
-        print(f"  stride={stride:<5} size={r_gpu['file_size_mb']:6.2f} MB -> GPU {r_gpu.get('median_ms')} ms ({r_gpu.get('us_per_atom')} us/at)")
+        print(f"  stride={stride:<5} size={r_gpu['file_size_mb']:6.2f} MB -> GPU {r_gpu.get('median_ms')} ms ({r_gpu.get('us_per_atom')} us/at, VRAM={r_gpu.get('peak_vram_mb')} MB)")
 
     # --- Stage 4A: Supercell Scaling (192 -> 24,000 atoms, exposes launch-bound & 8GB VRAM limit) ---
     print("\n=== STAGE 4A: Supercell Scaling (192 -> 24,000 atoms) ===")

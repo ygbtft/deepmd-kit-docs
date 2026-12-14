@@ -1,0 +1,1323 @@
+{
+  "tag": "upstream_baseline",
+  "stage1_cpu_scaling": [],
+  "stage2_precision_hetero": [
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp64/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": false,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 18.5547,
+      "mean_ms": 21.1132,
+      "std_ms": 3.4711,
+      "us_per_atom": 96.6389,
+      "katom_step_s": 10.348,
+      "peak_vram_mb": 135.07,
+      "energy_frame0": -29942.808224786797,
+      "force_norm": 19.587680673872036,
+      "force_max_abs": 3.529076512157952,
+      "label": "gpu_fp64_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_mixed/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": false,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 11.2761,
+      "mean_ms": 11.9911,
+      "std_ms": 1.8772,
+      "us_per_atom": 58.7298,
+      "katom_step_s": 17.027,
+      "peak_vram_mb": 81.05,
+      "energy_frame0": -29942.98480840647,
+      "force_norm": 19.226269856963658,
+      "force_max_abs": 3.590998589992523,
+      "label": "gpu_mixed_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": false,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 10.2311,
+      "mean_ms": 10.2447,
+      "std_ms": 2.1117,
+      "us_per_atom": 53.2869,
+      "katom_step_s": 18.766,
+      "peak_vram_mb": 76.36,
+      "energy_frame0": -29943.029354059705,
+      "force_norm": 18.99981339267891,
+      "force_max_abs": 3.5747700706124306,
+      "label": "gpu_fp32_ieee_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 8.4725,
+      "mean_ms": 9.8659,
+      "std_ms": 3.2048,
+      "us_per_atom": 44.1277,
+      "katom_step_s": 22.661,
+      "peak_vram_mb": 76.36,
+      "energy_frame0": -29943.00662829877,
+      "force_norm": 18.999564558330963,
+      "force_max_abs": 3.571754217147827,
+      "label": "gpu_fp32_tf32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp64/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": false,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 14.1373,
+      "mean_ms": 14.3967,
+      "std_ms": 2.1114,
+      "us_per_atom": 73.6319,
+      "katom_step_s": 13.581,
+      "peak_vram_mb": 74.74,
+      "energy_frame0": -29942.808224786797,
+      "force_norm": 19.58768067387265,
+      "force_max_abs": 3.5290765121576304,
+      "label": "gpu_fp64_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": false,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 11.595,
+      "mean_ms": 10.881,
+      "std_ms": 2.8928,
+      "us_per_atom": 60.3904,
+      "katom_step_s": 16.559,
+      "peak_vram_mb": 60.79,
+      "energy_frame0": -29943.0300430894,
+      "force_norm": 18.999719893887416,
+      "force_max_abs": 3.5746878162026405,
+      "label": "gpu_fp32_ieee_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 9.4505,
+      "mean_ms": 10.9424,
+      "std_ms": 3.5576,
+      "us_per_atom": 49.2215,
+      "katom_step_s": 20.316,
+      "peak_vram_mb": 60.79,
+      "energy_frame0": -29943.02558364869,
+      "force_norm": 18.99986798286196,
+      "force_max_abs": 3.574229035526514,
+      "label": "gpu_fp32_tf32_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp64/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": false,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 156.8005,
+      "mean_ms": 157.2426,
+      "std_ms": 1.279,
+      "us_per_atom": 102.0836,
+      "katom_step_s": 9.796,
+      "peak_vram_mb": 1969.68,
+      "energy_frame0": -239542.4657781289,
+      "force_norm": 55.40240847374161,
+      "force_max_abs": 3.5290802230506015,
+      "label": "gpu_fp64_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_mixed/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": false,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 83.91,
+      "mean_ms": 84.2764,
+      "std_ms": 1.0181,
+      "us_per_atom": 54.6289,
+      "katom_step_s": 18.305,
+      "peak_vram_mb": 1969.62,
+      "energy_frame0": -239543.87830773674,
+      "force_norm": 54.38016581499651,
+      "force_max_abs": 3.5909996032714844,
+      "label": "gpu_mixed_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": false,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 57.8382,
+      "mean_ms": 58.2596,
+      "std_ms": 0.9793,
+      "us_per_atom": 37.6551,
+      "katom_step_s": 26.557,
+      "peak_vram_mb": 1965.8,
+      "energy_frame0": -239544.23467577703,
+      "force_norm": 53.739648439615806,
+      "force_max_abs": 3.574770927429199,
+      "label": "gpu_fp32_ieee_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 62.0934,
+      "mean_ms": 61.8869,
+      "std_ms": 2.6895,
+      "us_per_atom": 40.4254,
+      "katom_step_s": 24.737,
+      "peak_vram_mb": 1965.8,
+      "energy_frame0": -239543.9925162316,
+      "force_norm": 53.738122572247256,
+      "force_max_abs": 3.572492837905884,
+      "label": "gpu_fp32_tf32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp64/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": false,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 90.2397,
+      "mean_ms": 92.0382,
+      "std_ms": 4.5131,
+      "us_per_atom": 58.7498,
+      "katom_step_s": 17.021,
+      "peak_vram_mb": 1989.83,
+      "energy_frame0": -239542.4657781289,
+      "force_norm": 55.402408473743364,
+      "force_max_abs": 3.529080223050273,
+      "label": "gpu_fp64_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": false,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 48.8734,
+      "mean_ms": 49.9531,
+      "std_ms": 2.1562,
+      "us_per_atom": 31.8186,
+      "katom_step_s": 31.428,
+      "peak_vram_mb": 1975.88,
+      "energy_frame0": -239544.2401817561,
+      "force_norm": 53.739383921096284,
+      "force_max_abs": 3.574690580368042,
+      "label": "gpu_fp32_ieee_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 48.9599,
+      "mean_ms": 49.8153,
+      "std_ms": 1.8957,
+      "us_per_atom": 31.875,
+      "katom_step_s": 31.373,
+      "peak_vram_mb": 1975.88,
+      "energy_frame0": -239544.2017352105,
+      "force_norm": 53.73989238173846,
+      "force_max_abs": 3.5742249488830566,
+      "label": "gpu_fp32_tf32_comp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp64/frozen_model.pth",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "gpu_fp64_uncomp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_mixed/frozen_model.pth",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "gpu_mixed_uncomp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "gpu_fp32_ieee_uncomp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "gpu_fp32_tf32_uncomp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp64/compressed_s0.01.pth",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "gpu_fp64_comp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "gpu_fp32_ieee_comp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "gpu_fp32_tf32_comp"
+    }
+  ],
+  "stage3_stride_sweep": [
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.1.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 48.6683,
+      "mean_ms": 49.4521,
+      "std_ms": 2.106,
+      "us_per_atom": 31.6851,
+      "katom_step_s": 31.561,
+      "peak_vram_mb": 1966.81,
+      "energy_frame0": -239544.19508583553,
+      "force_norm": 53.74023427857896,
+      "force_max_abs": 3.574321746826172,
+      "stride": 0.1,
+      "file_size_mb": 5.015
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.05.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 48.3371,
+      "mean_ms": 48.7573,
+      "std_ms": 1.2929,
+      "us_per_atom": 31.4695,
+      "katom_step_s": 31.777,
+      "peak_vram_mb": 1967.82,
+      "energy_frame0": -239544.19477934844,
+      "force_norm": 53.740229474062566,
+      "force_max_abs": 3.574280261993408,
+      "stride": 0.05,
+      "file_size_mb": 6.022
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 48.6805,
+      "mean_ms": 49.7716,
+      "std_ms": 2.9534,
+      "us_per_atom": 31.693,
+      "katom_step_s": 31.553,
+      "peak_vram_mb": 1975.88,
+      "energy_frame0": -239544.2017352105,
+      "force_norm": 53.73989218392678,
+      "force_max_abs": 3.5742249488830566,
+      "stride": 0.01,
+      "file_size_mb": 14.079
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.005.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 49.0695,
+      "mean_ms": 50.4622,
+      "std_ms": 3.3398,
+      "us_per_atom": 31.9463,
+      "katom_step_s": 31.303,
+      "peak_vram_mb": 1986.88,
+      "energy_frame0": -239544.20154340274,
+      "force_norm": 53.7455459857971,
+      "force_max_abs": 3.5757014751434326,
+      "stride": 0.005,
+      "file_size_mb": 24.15
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.001.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 48.343,
+      "mean_ms": 49.5059,
+      "std_ms": 2.1243,
+      "us_per_atom": 31.4733,
+      "katom_step_s": 31.773,
+      "peak_vram_mb": 2066.88,
+      "energy_frame0": -239544.26315332658,
+      "force_norm": 53.74137053176675,
+      "force_max_abs": 3.564638137817383,
+      "stride": 0.001,
+      "file_size_mb": 104.716
+    }
+  ],
+  "stage4_supercell_scaling": [
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp64/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": false,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 22.4803,
+      "mean_ms": 22.8183,
+      "std_ms": 2.4268,
+      "us_per_atom": 117.0851,
+      "katom_step_s": 8.541,
+      "peak_vram_mb": 135.07,
+      "energy_frame0": -29942.808224786797,
+      "force_norm": 19.587680673872036,
+      "force_max_abs": 3.529076512157951,
+      "label": "fp64_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 7.3759,
+      "mean_ms": 8.2198,
+      "std_ms": 1.7686,
+      "us_per_atom": 38.4164,
+      "katom_step_s": 26.031,
+      "peak_vram_mb": 76.36,
+      "energy_frame0": -29943.00662829877,
+      "force_norm": 18.999564381463543,
+      "force_max_abs": 3.5717542208731174,
+      "label": "fp32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 9.5141,
+      "mean_ms": 10.218,
+      "std_ms": 2.7282,
+      "us_per_atom": 49.5529,
+      "katom_step_s": 20.18,
+      "peak_vram_mb": 60.79,
+      "energy_frame0": -29943.02558364869,
+      "force_norm": 18.999868021628913,
+      "force_max_abs": 3.574229035526514,
+      "label": "fp32_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp64/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": false,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 155.5236,
+      "mean_ms": 155.9803,
+      "std_ms": 1.091,
+      "us_per_atom": 101.2523,
+      "katom_step_s": 9.876,
+      "peak_vram_mb": 1969.68,
+      "energy_frame0": -239542.4657781289,
+      "force_norm": 55.40240847374161,
+      "force_max_abs": 3.5290802230506015,
+      "label": "fp64_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 57.1579,
+      "mean_ms": 58.2937,
+      "std_ms": 1.8505,
+      "us_per_atom": 37.2122,
+      "katom_step_s": 26.873,
+      "peak_vram_mb": 1965.8,
+      "energy_frame0": -239543.9925162316,
+      "force_norm": 53.738122433280104,
+      "force_max_abs": 3.572492837905884,
+      "label": "fp32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 51.3207,
+      "mean_ms": 50.3263,
+      "std_ms": 1.8342,
+      "us_per_atom": 33.4119,
+      "katom_step_s": 29.929,
+      "peak_vram_mb": 1975.88,
+      "energy_frame0": -239544.2017352105,
+      "force_norm": 53.73989212571732,
+      "force_max_abs": 3.5742251873016357,
+      "label": "fp32_comp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp64/frozen_model.pth",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "fp64_uncomp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "fp32_uncomp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "fp32_comp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp64/frozen_model.pth",
+      "device": "cuda",
+      "rep": 4,
+      "nframes": 1,
+      "label": "fp64_uncomp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "rep": 4,
+      "nframes": 1,
+      "label": "fp32_uncomp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "rep": 4,
+      "nframes": 1,
+      "label": "fp32_comp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp64/frozen_model.pth",
+      "device": "cuda",
+      "rep": 5,
+      "nframes": 1,
+      "label": "fp64_uncomp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "rep": 5,
+      "nframes": 1,
+      "label": "fp32_uncomp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "rep": 5,
+      "nframes": 1,
+      "label": "fp32_comp"
+    }
+  ],
+  "stage4_batch_scaling": [
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 7.5951,
+      "mean_ms": 10.6011,
+      "std_ms": 4.2713,
+      "us_per_atom": 39.558,
+      "katom_step_s": 25.279,
+      "peak_vram_mb": 76.36,
+      "energy_frame0": -29943.00662829877,
+      "force_norm": 18.99956454265136,
+      "force_max_abs": 3.5717544592916965,
+      "label": "fp32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 13.3449,
+      "mean_ms": 11.4205,
+      "std_ms": 2.8189,
+      "us_per_atom": 69.5047,
+      "katom_step_s": 14.388,
+      "peak_vram_mb": 60.79,
+      "energy_frame0": -29943.02558364869,
+      "force_norm": 18.999867958422772,
+      "force_max_abs": 3.574229273945093,
+      "label": "fp32_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 4,
+      "median_ms": 13.0789,
+      "mean_ms": 13.7592,
+      "std_ms": 1.6099,
+      "us_per_atom": 17.0298,
+      "katom_step_s": 58.721,
+      "peak_vram_mb": 241.04,
+      "energy_frame0": -29943.007094705114,
+      "force_norm": 37.99958866751745,
+      "force_max_abs": 3.57179594412446,
+      "label": "fp32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 4,
+      "median_ms": 9.9493,
+      "mean_ms": 10.1311,
+      "std_ms": 1.0004,
+      "us_per_atom": 12.9548,
+      "katom_step_s": 77.191,
+      "peak_vram_mb": 153.93,
+      "energy_frame0": -29943.025887215146,
+      "force_norm": 37.99971770368341,
+      "force_max_abs": 3.5742290653288364,
+      "label": "fp32_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 8,
+      "median_ms": 26.2087,
+      "mean_ms": 24.789,
+      "std_ms": 2.1839,
+      "us_per_atom": 17.063,
+      "katom_step_s": 58.606,
+      "peak_vram_mb": 463.12,
+      "energy_frame0": -29942.998824858674,
+      "force_norm": 53.738407664324804,
+      "force_max_abs": 3.5724606588482857,
+      "label": "fp32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 8,
+      "median_ms": 16.4471,
+      "mean_ms": 16.5038,
+      "std_ms": 1.7995,
+      "us_per_atom": 10.7077,
+      "katom_step_s": 93.391,
+      "peak_vram_mb": 274.88,
+      "energy_frame0": -29943.024765217313,
+      "force_norm": 53.7397684995218,
+      "force_max_abs": 3.574227601289749,
+      "label": "fp32_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 16,
+      "median_ms": 44.1227,
+      "mean_ms": 44.9445,
+      "std_ms": 1.7421,
+      "us_per_atom": 14.3628,
+      "katom_step_s": 69.624,
+      "peak_vram_mb": 903.33,
+      "energy_frame0": -29943.027688288697,
+      "force_norm": 75.99926678946107,
+      "force_max_abs": 3.5743054300546646,
+      "label": "fp32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 16,
+      "median_ms": 25.3215,
+      "mean_ms": 24.7379,
+      "std_ms": 2.0857,
+      "us_per_atom": 8.2427,
+      "katom_step_s": 121.32,
+      "peak_vram_mb": 519.55,
+      "energy_frame0": -29943.024765217313,
+      "force_norm": 75.999509499807,
+      "force_max_abs": 3.5742278397083282,
+      "label": "fp32_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 32,
+      "median_ms": 86.2437,
+      "mean_ms": 86.4558,
+      "std_ms": 0.7812,
+      "us_per_atom": 14.0371,
+      "katom_step_s": 71.24,
+      "peak_vram_mb": 1781.01,
+      "energy_frame0": -29943.027688288697,
+      "force_norm": 107.47919387740293,
+      "force_max_abs": 3.5743051916360855,
+      "label": "fp32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 32,
+      "median_ms": 38.7793,
+      "mean_ms": 39.9254,
+      "std_ms": 3.1311,
+      "us_per_atom": 6.3117,
+      "katom_step_s": 158.435,
+      "peak_vram_mb": 1009.88,
+      "energy_frame0": -29943.024765217313,
+      "force_norm": 107.47953680239515,
+      "force_max_abs": 3.574227601289749,
+      "label": "fp32_comp"
+    }
+  ],
+  "stage4_pt_expt_vs_pt": [
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 7.3287,
+      "mean_ms": 8.0536,
+      "std_ms": 1.825,
+      "us_per_atom": 38.1706,
+      "katom_step_s": 26.198,
+      "peak_vram_mb": 76.36,
+      "energy_frame0": -29943.00662829877,
+      "force_norm": 18.999564371964038,
+      "force_max_abs": 3.5717544592916965,
+      "label": "pt_fp32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 11.634,
+      "mean_ms": 12.4839,
+      "std_ms": 3.2169,
+      "us_per_atom": 60.5935,
+      "katom_step_s": 16.503,
+      "peak_vram_mb": 60.79,
+      "energy_frame0": -29943.02558364869,
+      "force_norm": 18.99986802909311,
+      "force_max_abs": 3.574229035526514,
+      "label": "pt_fp32_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_pt_expt_fp32/model_expt.pt2",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 7.4979,
+      "mean_ms": 7.4586,
+      "std_ms": 0.2151,
+      "us_per_atom": 39.0514,
+      "katom_step_s": 25.607,
+      "peak_vram_mb": 106.34,
+      "energy_frame0": -29943.267126830415,
+      "force_norm": 6.537976525311253,
+      "force_max_abs": 0.8666122410213575,
+      "label": "pt_expt_fp32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_pt_expt_fp32/model_expt_compressed.pt2",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 1,
+      "natoms": 192,
+      "nframes": 1,
+      "median_ms": 12.582,
+      "mean_ms": 11.3594,
+      "std_ms": 2.1572,
+      "us_per_atom": 65.5312,
+      "katom_step_s": 15.26,
+      "peak_vram_mb": 115.6,
+      "energy_frame0": -29943.267126830415,
+      "force_norm": 6.537976582594375,
+      "force_max_abs": 0.86661224195268,
+      "label": "pt_expt_fp32_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 57.7087,
+      "mean_ms": 58.221,
+      "std_ms": 1.2407,
+      "us_per_atom": 37.5708,
+      "katom_step_s": 26.616,
+      "peak_vram_mb": 1965.8,
+      "energy_frame0": -239543.9925162316,
+      "force_norm": 53.738122288311345,
+      "force_max_abs": 3.572492837905884,
+      "label": "pt_fp32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 51.4024,
+      "mean_ms": 50.72,
+      "std_ms": 2.0804,
+      "us_per_atom": 33.4651,
+      "katom_step_s": 29.882,
+      "peak_vram_mb": 1975.88,
+      "energy_frame0": -239544.2017352105,
+      "force_norm": 53.73989230235022,
+      "force_max_abs": 3.5742249488830566,
+      "label": "pt_fp32_comp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_pt_expt_fp32/model_expt.pt2",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 293.4204,
+      "mean_ms": 294.1823,
+      "std_ms": 1.4898,
+      "us_per_atom": 191.0289,
+      "katom_step_s": 5.235,
+      "peak_vram_mb": 4874.67,
+      "energy_frame0": -239546.16037358396,
+      "force_norm": 18.49140175012274,
+      "force_max_abs": 0.8665161840617657,
+      "label": "pt_expt_fp32_uncomp"
+    },
+    {
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_pt_expt_fp32/model_expt_compressed.pt2",
+      "device": "cuda",
+      "allow_tf32": true,
+      "rep": 2,
+      "natoms": 1536,
+      "nframes": 1,
+      "median_ms": 293.9883,
+      "mean_ms": 294.5918,
+      "std_ms": 1.519,
+      "us_per_atom": 191.3986,
+      "katom_step_s": 5.225,
+      "peak_vram_mb": 4884.74,
+      "energy_frame0": -239546.16037358396,
+      "force_norm": 18.491401701728726,
+      "force_max_abs": 0.8665161840617657,
+      "label": "pt_expt_fp32_comp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/frozen_model.pth",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "pt_fp32_uncomp"
+    },
+    {
+      "error": "pmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 630, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt/infer/deep_eval.py\", line 711, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_fp32/compressed_s0.01.pth",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "pt_fp32_comp"
+    },
+    {
+      "error": "deepmd-kit/deepmd/pt_expt/infer/deep_eval.py\", line 1465, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt_expt/infer/deep_eval.py\", line 1504, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_pt_expt_fp32/model_expt.pt2",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "pt_expt_fp32_uncomp"
+    },
+    {
+      "error": "deepmd-kit/deepmd/pt_expt/infer/deep_eval.py\", line 1465, in eval\n    out = self._eval_func(self._eval_model, numb_test, natoms)(\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/pt_expt/infer/deep_eval.py\", line 1504, in eval_func\n    return self.auto_batch_size.execute_all(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 259, in execute_all\n    n_batch, result = self.execute(\n                      ^^^^^^^^^^^^^\n  File \"/home/zhq/deepmd-project/deepmd-kit/deepmd/utils/batch_size.py\", line 157, in execute\n    raise OutOfMemoryError(\ndeepmd.utils.errors.OutOfMemoryError: The callable still throws an out-of-memory (OOM) error even when batch size is 1!\n",
+      "model": "/home/zhq/deepmd-project/runs/se_e2_a_pt_expt_fp32/model_expt_compressed.pt2",
+      "device": "cuda",
+      "rep": 3,
+      "nframes": 1,
+      "label": "pt_expt_fp32_comp"
+    }
+  ],
+  "profiler_breakdowns": {
+    "gpu_fp64_uncomp": [
+      {
+        "name": "aten::addmm",
+        "calls": 60,
+        "self_cuda_ms": 157.084,
+        "self_cpu_ms": 0.856
+      },
+      {
+        "name": "aten::mm",
+        "calls": 80,
+        "self_cuda_ms": 146.028,
+        "self_cpu_ms": 0.967
+      },
+      {
+        "name": "aten::bmm",
+        "calls": 60,
+        "self_cuda_ms": 111.697,
+        "self_cpu_ms": 3.031
+      },
+      {
+        "name": "aten::topk",
+        "calls": 5,
+        "self_cuda_ms": 89.689,
+        "self_cpu_ms": 0.391
+      },
+      {
+        "name": "void at::native::mbtopk::computeBlockDigitCounts<double, unsigned int, unsigned ",
+        "calls": 40,
+        "self_cuda_ms": 76.806,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "aten::linalg_vector_norm",
+        "calls": 35,
+        "self_cuda_ms": 70.629,
+        "self_cpu_ms": 0.4
+      },
+      {
+        "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::",
+        "calls": 35,
+        "self_cuda_ms": 70.629,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_tn_align1>(cutlass",
+        "calls": 20,
+        "self_cuda_ms": 69.779,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "aten::tanh",
+        "calls": 60,
+        "self_cuda_ms": 59.239,
+        "self_cpu_ms": 0.453
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<2, at::native::tanh_kernel_cuda(a",
+        "calls": 60,
+        "self_cuda_ms": 59.239,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x64_16x4_tn_align1>(cutlass",
+        "calls": 25,
+        "self_cuda_ms": 56.685,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_nn_align1>(cutlass",
+        "calls": 10,
+        "self_cuda_ms": 50.139,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_128x64_16x3_nn_align1>(cutlas",
+        "calls": 5,
+        "self_cuda_ms": 48.398,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_tt_align1>(cutlass",
+        "calls": 10,
+        "self_cuda_ms": 42.305,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x64_16x4_nn_align1>(cutlass",
+        "calls": 25,
+        "self_cuda_ms": 39.145,
+        "self_cpu_ms": 0.0
+      }
+    ],
+    "gpu_fp32_ieee_uncomp": [
+      {
+        "name": "aten::topk",
+        "calls": 5,
+        "self_cuda_ms": 103.013,
+        "self_cpu_ms": 0.275
+      },
+      {
+        "name": "void at::native::mbtopk::computeBlockDigitCounts<double, unsigned int, unsigned ",
+        "calls": 40,
+        "self_cuda_ms": 87.259,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "aten::linalg_vector_norm",
+        "calls": 35,
+        "self_cuda_ms": 79.988,
+        "self_cpu_ms": 0.358
+      },
+      {
+        "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::",
+        "calls": 30,
+        "self_cuda_ms": 79.93,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "fused_unsqueeze_unsqueeze_sub",
+        "calls": 5,
+        "self_cuda_ms": 32.97,
+        "self_cpu_ms": 0.037
+      },
+      {
+        "name": "fused_unsqueeze_unsqueeze_sub",
+        "calls": 5,
+        "self_cuda_ms": 32.97,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "aten::copy_",
+        "calls": 410,
+        "self_cuda_ms": 13.113,
+        "self_cpu_ms": 1.457
+      },
+      {
+        "name": "aten::bmm",
+        "calls": 60,
+        "self_cuda_ms": 12.779,
+        "self_cpu_ms": 2.641
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<fl",
+        "calls": 115,
+        "self_cuda_ms": 12.63,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "aten::add",
+        "calls": 170,
+        "self_cuda_ms": 12.217,
+        "self_cpu_ms": 0.963
+      },
+      {
+        "name": "void at::native::mbtopk::gatherTopK<double, unsigned int, 2>(at::cuda::detail::T",
+        "calls": 5,
+        "self_cuda_ms": 12.083,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<a",
+        "calls": 30,
+        "self_cuda_ms": 11.453,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "aten::tanh_backward",
+        "calls": 60,
+        "self_cuda_ms": 8.436,
+        "self_cpu_ms": 0.255
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::tanh_backward_kern",
+        "calls": 60,
+        "self_cuda_ms": 8.436,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "aten::cat",
+        "calls": 90,
+        "self_cuda_ms": 8.162,
+        "self_cpu_ms": 0.741
+      }
+    ],
+    "gpu_fp64_comp": [
+      {
+        "name": "aten::topk",
+        "calls": 5,
+        "self_cuda_ms": 96.98,
+        "self_cpu_ms": 0.334
+      },
+      {
+        "name": "void at::native::mbtopk::computeBlockDigitCounts<double, unsigned int, unsigned ",
+        "calls": 40,
+        "self_cuda_ms": 82.689,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "aten::linalg_vector_norm",
+        "calls": 35,
+        "self_cuda_ms": 75.946,
+        "self_cpu_ms": 0.321
+      },
+      {
+        "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::",
+        "calls": 35,
+        "self_cuda_ms": 75.946,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "aten::addmm",
+        "calls": 40,
+        "self_cuda_ms": 69.174,
+        "self_cpu_ms": 0.732
+      },
+      {
+        "name": "aten::mm",
+        "calls": 40,
+        "self_cuda_ms": 65.957,
+        "self_cpu_ms": 0.585
+      },
+      {
+        "name": "void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_nn_align1>(cutlass",
+        "calls": 10,
+        "self_cuda_ms": 52.508,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_tn_align1>(cutlass",
+        "calls": 10,
+        "self_cuda_ms": 49.776,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "fused_unsqueeze_unsqueeze_sub",
+        "calls": 5,
+        "self_cuda_ms": 33.855,
+        "self_cpu_ms": 0.031
+      },
+      {
+        "name": "fused_unsqueeze_unsqueeze_sub",
+        "calls": 5,
+        "self_cuda_ms": 33.855,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "deepmd::tabulate_fusion_se_a",
+        "calls": 10,
+        "self_cuda_ms": 30.295,
+        "self_cpu_ms": 0.461
+      },
+      {
+        "name": "void tabulate_fusion_se_a_fifth_order_polynomial<double, 4, 4>(double*, double c",
+        "calls": 10,
+        "self_cuda_ms": 30.295,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "torch::autograd::CppNode<TabulateFusionSeAOp>",
+        "calls": 10,
+        "self_cuda_ms": 28.615,
+        "self_cpu_ms": 0.678
+      },
+      {
+        "name": "void tabulate_fusion_se_a_grad_fifth_order_polynomial<double, 4, 4, true>(double",
+        "calls": 10,
+        "self_cuda_ms": 28.555,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x64_16x4_nn_align1>(cutlass",
+        "calls": 20,
+        "self_cuda_ms": 16.547,
+        "self_cpu_ms": 0.0
+      }
+    ],
+    "gpu_fp32_tf32_comp": [
+      {
+        "name": "aten::topk",
+        "calls": 5,
+        "self_cuda_ms": 89.783,
+        "self_cpu_ms": 0.204
+      },
+      {
+        "name": "void at::native::mbtopk::computeBlockDigitCounts<double, unsigned int, unsigned ",
+        "calls": 40,
+        "self_cuda_ms": 76.734,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "aten::linalg_vector_norm",
+        "calls": 35,
+        "self_cuda_ms": 70.445,
+        "self_cpu_ms": 0.232
+      },
+      {
+        "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<double, at::native::",
+        "calls": 30,
+        "self_cuda_ms": 70.387,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "fused_unsqueeze_unsqueeze_sub",
+        "calls": 5,
+        "self_cuda_ms": 31.32,
+        "self_cpu_ms": 0.021
+      },
+      {
+        "name": "fused_unsqueeze_unsqueeze_sub",
+        "calls": 5,
+        "self_cuda_ms": 31.32,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "aten::copy_",
+        "calls": 440,
+        "self_cuda_ms": 11.806,
+        "self_cpu_ms": 1.54
+      },
+      {
+        "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<a",
+        "calls": 30,
+        "self_cuda_ms": 10.22,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "void at::native::mbtopk::gatherTopK<double, unsigned int, 2>(at::cuda::detail::T",
+        "calls": 5,
+        "self_cuda_ms": 9.74,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "torch::autograd::CppNode<TabulateFusionSeAOp>",
+        "calls": 10,
+        "self_cuda_ms": 1.765,
+        "self_cpu_ms": 0.505
+      },
+      {
+        "name": "void tabulate_fusion_se_a_grad_fifth_order_polynomial<float, 4, 4, true>(float*,",
+        "calls": 10,
+        "self_cuda_ms": 1.731,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "void at::native::mbtopk::computeBlockwiseWithinKCounts<unsigned long, double>(un",
+        "calls": 40,
+        "self_cuda_ms": 1.532,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "deepmd::tabulate_fusion_se_a",
+        "calls": 10,
+        "self_cuda_ms": 1.245,
+        "self_cpu_ms": 0.158
+      },
+      {
+        "name": "void tabulate_fusion_se_a_fifth_order_polynomial<float, 4, 4>(float*, float cons",
+        "calls": 10,
+        "self_cuda_ms": 1.245,
+        "self_cpu_ms": 0.0
+      },
+      {
+        "name": "aten::sort",
+        "calls": 15,
+        "self_cuda_ms": 1.235,
+        "self_cpu_ms": 0.145
+      }
+    ]
+  }
+}

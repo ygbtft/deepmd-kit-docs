@@ -1,0 +1,24 @@
+{
+  "description": "Stage 1 CPU Thread Scaling & Affinity on AMD Ryzen 9 7945HX (1,536 water atoms, rep=2, nframes=1, upstream 9ae748f2)",
+  "records": [
+    {"label": "fp64_uncomp", "threads": 1,  "omp_proc_bind": "close",  "median_ms": 3161.2920, "us_per_atom": 2058.1328},
+    {"label": "fp64_uncomp", "threads": 2,  "omp_proc_bind": "close",  "median_ms": 1782.8234, "us_per_atom": 1160.6923},
+    {"label": "fp64_uncomp", "threads": 4,  "omp_proc_bind": "close",  "median_ms": 1255.3482, "us_per_atom":  817.2840},
+    {"label": "fp64_uncomp", "threads": 8,  "omp_proc_bind": "close",  "median_ms": 1136.7440, "us_per_atom":  740.0677},
+    {"label": "fp64_uncomp", "threads": 16, "omp_proc_bind": "close",  "median_ms": 1162.9457, "us_per_atom":  757.1261},
+    {"label": "fp64_uncomp", "threads": 32, "omp_proc_bind": "close",  "median_ms": 1218.6966, "us_per_atom":  793.4223},
+    {"label": "fp32_uncomp", "threads": 1,  "omp_proc_bind": "close",  "median_ms": 2565.4769, "us_per_atom": 1670.2324},
+    {"label": "fp32_uncomp", "threads": 8,  "omp_proc_bind": "close",  "median_ms":  737.4584, "us_per_atom":  480.1162},
+    {"label": "fp32_uncomp", "threads": 16, "omp_proc_bind": "close",  "median_ms":  888.2019, "us_per_atom":  578.2564},
+    {"label": "fp64_comp",   "threads": 1,  "omp_proc_bind": "close",  "median_ms": 2151.2253, "us_per_atom": 1400.5373},
+    {"label": "fp64_comp",   "threads": 8,  "omp_proc_bind": "close",  "median_ms":  625.1651, "us_per_atom":  407.0085},
+    {"label": "fp64_comp",   "threads": 16, "omp_proc_bind": "close",  "median_ms":  749.5923, "us_per_atom":  488.0159},
+    {"label": "fp32_comp",   "threads": 1,  "omp_proc_bind": "close",  "median_ms": 2184.4653, "us_per_atom": 1422.1779},
+    {"label": "fp32_comp",   "threads": 2,  "omp_proc_bind": "close",  "median_ms": 1303.5577, "us_per_atom":  848.6704},
+    {"label": "fp32_comp",   "threads": 4,  "omp_proc_bind": "close",  "median_ms":  811.5722, "us_per_atom":  528.3673},
+    {"label": "fp32_comp",   "threads": 8,  "omp_proc_bind": "close",  "median_ms":  608.3152, "us_per_atom":  396.0385},
+    {"label": "fp32_comp",   "threads": 8,  "omp_proc_bind": "spread", "median_ms":  637.5443, "us_per_atom":  415.0679},
+    {"label": "fp32_comp",   "threads": 16, "omp_proc_bind": "close",  "median_ms":  757.4729, "us_per_atom":  493.1464},
+    {"label": "fp32_comp",   "threads": 32, "omp_proc_bind": "close",  "median_ms":  744.6711, "us_per_atom":  484.8119}
+  ]
+}
