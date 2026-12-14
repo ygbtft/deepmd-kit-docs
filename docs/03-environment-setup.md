@@ -13,7 +13,7 @@
 | **GPU 驱动 / CUDA** | Host Driver 617.71 / WSL CUDA UMD 13.4；Conda 工具链 CUDA Toolkit `12.6.85` (`nvcc 12.6`) |
 | **Python / PyTorch** | Conda 环境 `dp3-pt`：Python `3.12.16`，PyTorch `2.13.0+cu126`（`CXX11_ABI=True`），Triton `3.7.1`，`vesin` + `vesin-torch` |
 | **构建与测试工具** | CMake + Ninja、`x86_64-conda-linux-gnu-g++`、`gtest 1.18`、`pytest 9.2.0`、`ruff`、`matplotlib 3.11.2` |
-| **上游代码基线** | `deepmodeling/deepmd-kit` @ `9ae748f204e05bc5c7336667c441e8724e4c70a7` (`v3.2.2.dev20+g9ae748f20`, LGPL-3.0) |
+| **上游代码基线** | `deepmodeling/deepmd-kit` @ `9ae748f200b718681475da38aea924f68ffd03ab` (`v3.2.2.dev20+g9ae748f20`, LGPL-3.0) |
 
 > **磁盘隔离设计**：由于宿主机 `D:\` 盘剩余空间仅约 6.4 GB，所有 Conda 环境、CUDA 构建产物（`build_cu126/`）与模型权重（`~/deepmd-project/runs/`）均置于 WSL2 ext4 文件系统内；资料仓库（`deepmd-kit-docs/`）仅保存轻量化脚本、原始 JSON/TXT 日志、300-DPI 图表、文档、报告与答辩 PPT。
 

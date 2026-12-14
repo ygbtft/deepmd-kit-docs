@@ -8,7 +8,7 @@
 | :--- | :--- |
 | **仓库名称** | `deepmodeling/deepmd-kit` |
 | **官方 URL** | <https://github.com/deepmodeling/deepmd-kit> |
-| **基线 Commit** | `9ae748f204e05bc5c7336667c441e8724e4c70a7`（短哈希 `9ae748f2`，2026-12-14 克隆自 `upstream/master`） |
+| **基线 Commit** | `9ae748f200b718681475da38aea924f68ffd03ab`（短哈希 `9ae748f2`，2026-12-14 克隆自 `upstream/master`） |
 | **开源许可** | **LGPL-3.0-or-later**（见上游仓库 `LICENSE` 文件） |
 | **主要引用文献** | J. Zeng et al., *DeePMD-kit v3: A Multiple-Backend Framework for Machine Learning Potentials*, J. Chem. Theory Comput. 2025, 21(9), 4375–4385 (arXiv:2502.19161) |
 
@@ -26,8 +26,17 @@
 | 工具/基准 | 用途 | 出处与许可 |
 | :--- | :--- | :--- |
 | **STREAM Triad（C/OpenMP 微基准）** | 实测 AMD Ryzen 9 7945HX 主存持续带宽（GB/s），构建 CPU Roofline 带宽斜坡 | 算法源自 John D. McCalpin STREAM Benchmark（标准自由许可） |
-| **PyTorch / CUDA 显存带宽与计算标定脚本** | 实测 NVIDIA RTX 4060 Laptop GDDR6 有效带宽、24 MB L2 带宽、FP64/FP32/TF32 GEMM 实测算力屋顶 | 本项目自研可复现脚本（MIT License） |
+| **PyTorch / CUDA 显存带宽与计算标定脚本** | 实测 NVIDIA RTX 4060 Laptop GDDR6 有效带宽（212.65 GB/s）、32.0 MiB L2 带宽（1,000.14 GB/s）、FP64/FP32/TF32/BF16 实测算力屋顶 | 本项目自研可复现脚本（MIT License） |
 
-## 4. 关键依赖版本锁定（环境建成后自动更新精确版本号）
+## 4. 关键依赖版本锁定（实测环境完整快照）
 
-> 待 Conda `dp3-pt` 环境与 DeePMD-kit 源码构建完成后，将把 `pip freeze`、`nvcc --version`、`g++ --version`、`nvidia-smi` 完整输出归档至 `logs/env_manifest.txt` 并在此处登记精确版本。
+以下版本号直接导出自本机编译与实验所用的 Conda `dp3-pt` 环境（完整 `pip freeze`、`nvcc`、`g++`、`nvidia-smi` 输出见 [logs/env_manifest.txt](../logs/env_manifest.txt)）：
+
+| 组件 | 锁定版本 / 标识 |
+| :--- | :--- |
+| **OS / Kernel** | Windows 11 + WSL2 Ubuntu 24.04.2 LTS (`x86_64`) |
+| **DeePMD-kit 基线** | `v3.2.2.dev20+g9ae748f20` (`9ae748f200b718681475da38aea924f68ffd03ab`, Editable Source Build + CUDA Custom Ops) |
+| **Python / PyTorch / Triton** | Python `3.12.16` · PyTorch `2.13.0+cu126` (`CXX11_ABI=True`) · Triton `3.7.1` |
+| **CUDA / Driver** | NVIDIA Driver `617.71` (WSL UMD 13.4) · `nvcc` `12.6.85` (`cuda-toolkit 12.6.3`) |
+| **C++ 编译器与构建链** | `x86_64-conda-linux-gnu-g++` `13.4.0` · CMake `4.5.1` · Ninja `1.13.2` · GoogleTest `1.18` |
+| **邻域表 / 科学计算 / 质检** | `vesin` + `vesin-torch` · NumPy `2.5.5` · SciPy `1.18.1` · Matplotlib `3.11.2` · `pytest 9.2.0` · `ruff 0.17.7` |

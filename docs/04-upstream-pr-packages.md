@@ -1,6 +1,6 @@
 # 上游开源社区贡献（Pull Request）提交包与审稿追踪
 
-本项目严格遵循 `deepmodeling/deepmd-kit` 的开源贡献规范（LGPL-3.0 协议、无需 CLA/DCO、Conventional Commits、`ruff check` / `ruff format`、零数值回归、完整单测与可复现基准），将三项互不冲突的体系结构性能优化拆分为 **3 个独立、高内聚、零冲突的 Git 分支**（全部基于 `upstream/master` @ `9ae748f204e05bc5c7336667c441e8724e4c70a7` 切出，并已核查全部 82 个在途 PR 无任何重叠）。
+本项目严格遵循 `deepmodeling/deepmd-kit` 的开源贡献规范（LGPL-3.0 协议、无需 CLA/DCO、Conventional Commits、`ruff check` / `ruff format`、零数值回归、完整单测与可复现基准），将三项互不冲突的体系结构性能优化拆分为 **3 个独立、高内聚、零冲突的 Git 分支**（全部基于 `upstream/master` @ `9ae748f200b718681475da38aea924f68ffd03ab` 切出，并已核查全部 82 个在途 PR 无任何重叠）。
 
 > **合入优先级策略（冲刺 +10% 上游合入加分）**：
 > - **PR #1 (`perf/nlist-distinguish-types-gather`)**：改动最小（核心逻辑仅 ~10 行 × 4 后端）、收益极端夸张（**20.41× 加速、17.8× 显存降低**）、覆盖全四后端并附带防 OOM 单测，**合入概率最高，强烈建议优先提交！**

@@ -1,48 +1,118 @@
-# DeePMD-kit v3 体系结构性能优化与上游贡献 — 课程项目资料仓库
+# 面向现代异构微架构的 DeePMD-kit v3 深度性能优化与体系结构分析（资料仓库）
 
-> 四川大学网络空间安全学院《计算机组成与体系结构》课程设计（独立完成，1 人组）
+> **四川大学网络空间安全学院《计算机组成与体系结构》课程设计**  
+> 选题方向 (5) 机器学习势能面 · 独立完成（1 人组，个人贡献系数 `1.0`） · 2026 年 12 月
 
-## 仓库定位（双仓库管理规范）
+---
 
-本项目严格遵循课程“两个 Git 仓库”管理规范：
+## 1. 核心成果速览（全部源自本机实测日志，100% 可复现）
 
-1. **核心仓库（Code & Upstream PR Repo）**：Fork 自 [`deepmodeling/deepmd-kit`](https://github.com/deepmodeling/deepmd-kit)（基线提交 `9ae748f2`），存放源码优化、一键复现脚本、基准测试套件、单元测试以及向上游提交的 Pull Request 分支。
-2. **资料仓库（本仓库，Docs & Provenance Repo）**：存放选题调研、体系结构建模分析、环境搭建记录、原始数据来源与许可清单、实验原始日志、论文级图表、项目报告 PDF 与答辩 PPT。
+| 指标维度 | 上游基线 (`9ae748f2`) | 优化后 (`Opt1+2+3`) | 实测提升 | 对应日志 |
+| :--- | ---: | ---: | ---: | :--- |
+| **端到端单原子提速（峰值）** | 2,058.13 μs/atom (1核 CPU FP64) | **3.476 μs/atom** (12k GPU FP32+TF32) | **592.1×** | `logs/exp6_combined_final.json` |
+| **GPU 5,184 原子推理 (`vesin`)** | 434.98 ms / 5,980.0 MB | **19.13 ms / 322.7 MB** | **22.74× 快 · 18.53× 省显存** | `logs/exp6_combined_final.json` |
+| **GPU 12,288 原子推理 (8 GB)** | CUDA OOM (>27 GB) | **42.72 ms / 723.1 MB (287.7 kat/s)** | **突破 8 GB 显存墙** | `logs/exp6_combined_final.json` |
+| **GPU 24,000 原子超胞 (8 GB)** | CUDA OOM | **91.65 ms / 1,383.1 MB (261.9 kat/s)** | **稳定扩展至 2.4 万原子** | `logs/exp6_combined_final.json` |
+| **GPU FP64 无损压缩 (5,184 at)** | 629.75 ms / 5,995.0 MB | **202.73 ms / 562.9 MB** | **3.11× 快 · 10.65× 省显存** | `logs/exp6_combined_final.json` |
+| **纯 CPU 端到端 (1,536 at, 8核)** | 608.32 ms (`fp32_comp`) | **46.20 ms** (`OMP_PROC_BIND=close`) | **13.17×** (`fp64_comp` **8.49×**) | `logs/exp6_combined_final.json` |
+| **C++/CUDA `tabulate` 核函数** | 28 组前/反向核基准 | **28/28 核全正向加速、零回退** | CUDA FP64 **1.43×** (前向 **1.62×**) · CPU AVX-512/AVX2 **2.70×–2.86×** (前向 **3.51×**) | `logs/tabulate_op_opt2.json`, `logs/exp7_cpu_isa_ablation.json` |
+| **未改动 `.pt2` + Opt3 去重** | 460.75 ms / 6,000 MB (5,184 at) | **66.04 ms / 2,546 MB** (12k 解锁) | **6.98×**（幽灵数压缩 **8.17×–17.23×**） | `logs/exp5_opt3_vesin_ablation.json` |
+| **精度与自动化测试零回归** | `data_3` (40 帧) 基线 RMSE | FP64 `|ΔE/at|=0`, `max|ΔF|=1.33e-15` | **5 套 C++ GTest + 222 项 pytest 100% PASS, `ruff` 0 告警** | `logs/exp6_combined_final.json` |
 
-## 目录结构
+---
+
+## 2. 双仓库分离与上游 PR 分支架构
+
+本项目严格遵循课程**“两个 Git 仓库（核心代码 Fork 仓库 + 资料日志仓库）”**及 Conventional Commits 工程规范：
+
+### 2.1 仓库一：核心代码 Fork 仓库（WSL2 `~/deepmd-project/deepmd-kit`）
+基于上游 [`deepmodeling/deepmd-kit`](https://github.com/deepmodeling/deepmd-kit) `master` @ `9ae748f200b718681475da38aea924f68ffd03ab`（`v3.2.2.dev20+g9ae748f20`，LGPL-3.0，无 CLA/DCO）：
+
+| 分支名称 | Commit SHA | 定位与优化摘要 | 自动化测试 |
+| :--- | :--- | :--- | :--- |
+| **`perf/nlist-distinguish-types-gather`** | `c760a10a` | **PR #1（最高合入优先级）**：全四后端 (`pt`/`dpmodel`/`pd`/`jax`) 将 $O(N_{\text{loc}}\cdot N_{\text{all}})$ `tile` 显存炸弹重构为 $O(N_{\text{loc}}\cdot N_{\text{nei}})$ 展平 2D gather（5,184 at **20.41×** 提速、**17.79×** 降显存） | `pytest`: **23 passed** (含 `torch.jit.script` & `nall=200k` 防 OOM 单测) · `ruff` 0 告警 |
+| **`perf/vesin-deduplicate-ghosts`** | `05f6c043` | **PR #2（纯 Python、审稿极快）**：`VesinNeighborList` 63-bit 1D 位打包键 + CUDA Radix Sort 去重周期幽灵 `(j, s)`（大平移量自动回退 2D，严格保留坐标/晶胞自动微分图），幽灵压缩 **8.2×–17.2×**，`.pt2` 提速 **6.98×** | `pytest`: **134 passed** (覆盖 9 类模型 + 能量/力/维里/原子维里 + 3 项新增单测) · `ruff` 0 告警 |
+| **`perf/tabulate-cpu-gpu-kernels`** | `9530d8cb` | **PR #3（C++/CUDA 深度微架构优化）**：CPU 零外推跳过 + OpenMP 首触并行清零 + 编译期模板 + `V=4/8` 64B 对齐 SoA 寄存器分块（精确 Horner 尾部防护）；GPU 零外推快路径 + Horner-Briot-Ruffini 9-FMA 联合求值（降寄存器 8–24 个）+ 无分支 `__ldg` + Warp `__ballot_sync` 哨兵扫描 | **5 套 C++ GoogleTest (CPU+CUDA) 100% PASS** (含 12/12 外推单测) + **65 项 Python pytest 100% PASS** |
+| **`course-project`** | `75ec1ef6` | 零冲突合并上述 3 个分支，并内置 `course_project/{README.md, run_tests.sh, reproduce.sh}` 一键验证与复现套件 | 全套合并零冲突、全指标复测通过 |
+
+> 三份可直接复制到 GitHub 的完整 PR 标题、正文、实测数据表与推送命令见 [docs/04-upstream-pr-packages.md](docs/04-upstream-pr-packages.md)。
+
+### 2.2 仓库二：资料、数据溯源、日志与报告仓库（本仓库 `deepmd-kit-docs`）
 
 ```text
 deepmd-kit-docs/
-├── README.md                        # 本文件：项目总览与导航
-├── LICENSE                          # 本资料仓库开源许可（MIT + 第三方声明）
+├── README.md                                  # 本文件：项目总览、实测榜单与全仓库导航
+├── LICENSE                                    # MIT 许可与第三方开源组件声明
 ├── data-provenance/
-│   └── SOURCES.md                   # 原始代码、算例数据集、论文出处、精确版本与许可
+│   └── SOURCES.md                             # 上游代码基线、液态水数据集出处、锁定版本与开源协议溯源
 ├── docs/
-│   ├── 01-topic-selection.md        # 20个候选方向GitHub联网调研与选型论证
-│   ├── 02-architecture-analysis.md  # DeePMD-kit v3计算流水线与Zen4/RTX4060 Roofline建模
-│   ├── 03-environment-setup.md      # 本地硬件清单与WSL2源码编译完整复现手册
-│   ├── 04-upstream-pr-log.md        # 上游PR切入点分析、PR链接与Review记录归档
-│   └── discussions/                 # 实验决策记录、瓶颈定位笔记与排错日志
-├── logs/                            # 实验原始测量数据（JSON/CSV/终端日志）
-├── figures/                         # 论文级可视化图表（Roofline、扩展性、帕累托前沿等）
-├── report/                          # 项目报告源码与最终导出 PDF
-└── slides/                          # 答辩演示文稿 PPTX / PDF
+│   ├── 01-topic-selection.md                  # 20 个候选方向 GitHub 联网调研与选型论证
+│   ├── 02-architecture-analysis.md            # DeePMD-kit v3 流水线剖析与 Zen 4 / RTX 4060 Roofline 建模
+│   ├── 03-environment-setup.md                # 异构硬件清单、WSL2 Conda/CUDA 源码编译与一键复现手册
+│   └── 04-upstream-pr-packages.md             # 3 个独立上游 PR 提交包（标题/正文/基准表/推送指南）
+├── scripts/
+│   ├── bench_cpu_roofline.cpp                 # 自编 Zen 4 多级缓存带宽与 FP64/FP32 算力 Roofline 微基准
+│   ├── bench_gpu_roofline.py                  # 自编 RTX 4060 L2/GDDR6 带宽与 FP64/FP32/TF32/BF16 微基准
+│   ├── build_dp.sh / run_in_dp3.sh            # 自动化增量 CUDA 构建与环境隔离执行脚本
+│   ├── exp1_train_and_accuracy.py             # Stage 1: 统一模型训练 (FP64/Mixed/FP32/.pt2) 与 data_3 精度评估
+│   ├── exp2_inference_benchmarks.py           # Stage 2: CPU 多核/双CCD/SMT 扩展与 GPU 原生/vesin 基线
+│   ├── exp3_tabulate_op_bench.py              # Stage 3: Branch 2 算子级 28 核函数细粒度基准与精度校核
+│   ├── exp4_ablation_opt1.py                  # Stage 4: Branch 1 显存墙消除消融实验
+│   ├── exp5_ablation_opt3_vesin.py            # Stage 5: Branch 3 幽灵原子去重与 .pt2 加速消融实验
+│   ├── exp6_combined_final_benchmark.py       # Stage 6: 三分支合并终测、torch.profiler 对照与零回归验证
+│   ├── exp7_cpu_isa_ablation.cpp              # Stage 7: SSE2 / AVX2+FMA / AVX-512 指令集向量化消融
+│   ├── plot_all_figures.py                    # 从 logs/ 原始 JSON/TXT 全自动生成 6 张 300-DPI 论文图表
+│   └── build_defense_pptx.py                  # 全自动生成 12 页 16:9 宽屏答辩演示文稿 (含演讲者备注)
+├── logs/                                      # 13 份完整实测原始日志（与报告和图表数据 1:1 严格对应）
+├── figures/
+│   ├── fig01_dual_roofline.png                # 图 1: CPU+GPU 多级带宽悬崖扫描与异构 Roofline 性能模型
+│   ├── fig02_cpu_scaling_affinity.png         # 图 2: CPU 多核/双CCD/亲和性/SMT 扩展与 Zen 4 SIMD 消融
+│   ├── fig03_kernel_opt2_ablation.png         # 图 3: Branch 2 28 核函数全覆盖零回退消融与 GPU v1→v3 演进
+│   ├── fig04_supercell_scaling_vram.png       # 图 4: 192→24,000 原子扩展曲线、8 GB 显存突破与 Opt3 去重倍率
+│   ├── fig05_optimization_ladder_profiler.png # 图 5: 六阶段 592.1× 优化阶梯与 5,184 at torch.profiler 对照
+│   └── fig06_precision_accuracy_pareto.png    # 图 6: 数值精度–吞吐帕累托前沿与压缩步长 L2 驻留敏感性
+├── report/
+│   ├── DeePMD_Arch_Opt_Report.html            # 项目报告排版源码（纯 HTML/CSS）
+│   └── DeePMD_Arch_Opt_Report.pdf             # 最终交付：8 页 A4 论文级项目报告 PDF（零孤行、嵌入式 300-DPI 图）
+└── slides/
+    └── DeePMD_Arch_Opt_Defense.pptx           # 最终交付：12 页 16:9 宽屏答辩 PPTX（含全部演讲者备注）
 ```
 
-## 实验平台硬件摘要
+---
 
-| 组件 | 规格 | 关键体系结构特征 |
-| :--- | :--- | :--- |
-| **CPU** | AMD Ryzen 9 7945HX | Zen 4，16 物理核 / 32 逻辑线程（双 CCD），L1d 512 KiB / L2 16 MiB / L3 32+32 MiB，**完整 AVX-512（含 FMA/BF16/VNNI）** |
-| **GPU** | NVIDIA GeForce RTX 4060 Laptop | Ada Lovelace（AD107, `sm_89`），8 GB GDDR6 VRAM，**24 MB L2 Cache**，FP32/TF32 强，**FP64 仅 1:64** |
-| **内存与系统** | 16 GB RAM / Windows 11 + WSL2 Ubuntu 24.04.2 LTS | GCC 13.3.0，NVIDIA Driver 617.71（CUDA UMD 13.4），Miniconda 独立源码编译环境 |
+## 3. 实测硬件平台摘要（Roofline 标定结果）
 
-## 项目进展
+| 平台 | 核心微架构规格 | 实测缓存 / 主存带宽 | 实测持续计算算力 | FP64 脊点 (OI) |
+| :--- | :--- | :--- | :--- | :--- |
+| **CPU**: AMD Ryzen 9 7945HX | Zen 4, 16c/32t (2×8c CCD), L1d 512 KiB, L2 16 MiB, L3 64 MiB, AVX-512 | L2: **1,009.3 GB/s** · L3: **843.4 GB/s** · DDR5(单通道): **23.73 GB/s** (42.5× 悬崖) | FP64: **966.62 GFLOP/s** · FP32: **1,468.22 GFLOP/s** | 40.7 FLOP/B (L3 内 1.30) |
+| **GPU**: NVIDIA RTX 4060 Laptop | Ada Lovelace (`sm_89`), 24 SM, **32.0 MiB L2**, 8.00 GiB GDDR6 | L2 (24 MiB): **1,000.14 GB/s** · GDDR6: **212.65 GB/s** (5.0× 悬崖) | FP64: **222.69 GFLOP/s** (1:64 倒挂，慢于同机 CPU **4.34×**) · FP32: **7.67 T** · TF32: **14.80 T** · BF16: **31.20 T** | **1.05 FLOP/B** |
 
-- [x] 完成 20 个候选方向真实 GitHub 仓库调研与选型确认（选定 `deepmodeling/deepmd-kit`）
-- [x] 探测本机硬件与 WSL2 GPU 直通环境，初始化双仓库
-- [ ] 完成 DeePMD-kit v3（PyTorch + CUDA 定制算子）源码构建
-- [ ] 完成硬件 Roofline 标定、官方基线复现与全栈热点剖析
-- [ ] 完成 CPU（AVX-512 / OpenMP / CCD 亲和）+ GPU（精度帕累托 / `dp compress` L2 驻留 / `torch.compile` / 底层源码算子）多层次优化
-- [ ] 向上游 `deepmodeling/deepmd-kit` 提交高质量 PR 并跟进 Review
-- [ ] 完成全量自动化复现测试、项目报告 PDF 与答辩 PPT
+---
+
+## 4. 一键测试与复现指南
+
+完整环境搭建细节参见 [docs/03-environment-setup.md](docs/03-environment-setup.md)；在已安装 Conda `dp3-pt` 环境的 WSL2 终端中可直接运行：
+
+```bash
+# 1. 进入核心代码仓库的 course-project 分支并运行全套自动化测试（ruff + 222 项 pytest + 5 套 C++ GTest）
+cd ~/deepmd-project/deepmd-kit
+git checkout course-project
+bash course_project/run_tests.sh
+
+# 2. 运行端到端合并基准与零回归验证（含 192→24,000 原子扩展与 dp --pt test）
+bash course_project/reproduce.sh
+
+# 3. 从原始 logs/ 重新生成全部 6 张 300-DPI 论文级图表
+/home/zhq/deepmd-project/run_in_dp3.sh python /mnt/d/cxdownload/计组/课程项目/deepmd-kit-docs/scripts/plot_all_figures.py
+```
+
+---
+
+## 5. 完成清单
+
+- [x] **Stage 0**：20 个候选方向真实 GitHub 仓库调研与选型论证（选定 `deepmodeling/deepmd-kit`）
+- [x] **Stage 1**：WSL2 CUDA 12.6 + PyTorch 2.13 定制算子源码构建，双平台实测 Roofline 硬件标定
+- [x] **Stage 2**：官方基线模型训练（FP64/Mixed/FP32/`.pt2`）、CPU 多核/双 CCD/SMT 剖析与 `torch.profiler` 热点定位
+- [x] **Stage 3–5**：实现并全量验证 3 个独立、零冲突上游优化分支（Opt1 全四后端内存墙、Opt2 C++/CUDA 核函数微架构、Opt3 63-bit 幽灵原子去重）
+- [x] **Stage 6–7**：三分支合并终测（592.1× 单原子提速、24k 原子突破 8 GB 显存墙）、Zen 4 ISA 向量化消融、零精度回归验证
+- [x] **交付件与上游准备**：6 张 300-DPI 论文级图表、8 页 A4 项目报告 PDF、12 页答辩 PPTX、3 份完整上游 PR 提交包、双仓库全量审计

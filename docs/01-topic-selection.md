@@ -44,5 +44,5 @@
 
 选定 **题目（五）：`deepmodeling/deepmd-kit`（1 人独立完成）**。核心理由：
 - **100% 精确贴合 PPT 原题要求**（“小体系训练/推理，比较 CPU/GPU 与精度”），零口径争议；
-- **计算机组成与体系结构研究价值极高**：本机 AMD Ryzen 9 7945HX（Zen 4 16 核，原生 AVX-512 FP64 峰值 ~1.0+ TFLOPS）与 NVIDIA RTX 4060 Laptop（Ada Lovelace `sm_89`，24 MB 超大 L2 Cache，FP32 ~14.5 TFLOPS 但 FP64 仅 ~0.23 TFLOPS 的 1:64 限制）形成极具戏剧性与学术价值的 Roofline 对比；
-- **社区高度活跃、PR 合并通道畅通**：克隆上游确认 HEAD 已达 `9ae748f2`（PR `#6218`，2026-12），持续高频合并 `perf(pt)`、`perf(pt-expt)`、`perf(train)`、`fix(...)` 类 PR，具备扎实冲击 +10% 加分的现实条件。
+- **计算机组成与体系结构研究价值极高**：本机 AMD Ryzen 9 7945HX（Zen 4 16 核，原生 AVX-512 FP64 实测持续峰值 966.6 GFLOP/s）与 NVIDIA RTX 4060 Laptop（Ada Lovelace `sm_89`，32 MiB L2 Cache，TF32 14.80 TFLOP/s 但 FP64 仅 222.7 GFLOP/s 的 1:64 限制）形成极具戏剧性与学术价值的 Roofline 对比；
+- **社区高度活跃、PR 合并通道畅通**：克隆上游确认基线 HEAD 为 `9ae748f2`（PR `#6210`，2026-12），持续高频合并 `perf(pt)`、`perf(pt-expt)`、`perf(train)`、`fix(...)` 类 PR，具备扎实冲击 +10% 加分的现实条件。

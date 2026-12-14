@@ -353,8 +353,8 @@
     <div class="meta-box">
       <table class="meta-table">
         <tr><td class="meta-k">项目方向与目标仓库</td><td class="meta-v"><code>https://github.com/deepmodeling/deepmd-kit</code>（LGPL-3.0，科学计算 / 分子动力学机器学习势能面）</td></tr>
-        <tr><td class="meta-k">上游基准版本</td><td class="meta-v"><code>master</code> @ <code>9ae748f204e05bc5c7336667c441e8724e4c70a7</code>（<code>v3.2.2.dev20+g9ae748f20</code>）</td></tr>
-        <tr><td class="meta-k">独立优化分支</td><td class="meta-v">① <code>perf/nlist-distinguish-types-gather</code> (<code>c760a10a</code>)<br>② <code>perf/tabulate-cpu-gpu-kernels</code> (<code>9530d8cb</code>)<br>③ <code>perf/vesin-deduplicate-ghosts</code> (<code>05f6c043</code>)<br>汇总复现分支：<code>course-project</code> (<code>6af75d09</code>)</td></tr>
+        <tr><td class="meta-k">上游基准版本</td><td class="meta-v"><code>master</code> @ <code>9ae748f200b718681475da38aea924f68ffd03ab</code>（<code>v3.2.2.dev20+g9ae748f20</code>）</td></tr>
+        <tr><td class="meta-k">独立优化分支</td><td class="meta-v">① <code>perf/nlist-distinguish-types-gather</code> (<code>c760a10a</code>)<br>② <code>perf/tabulate-cpu-gpu-kernels</code> (<code>9530d8cb</code>)<br>③ <code>perf/vesin-deduplicate-ghosts</code> (<code>05f6c043</code>)<br>汇总复现分支：<code>course-project</code> (<code>75ec1ef6</code>)</td></tr>
         <tr><td class="meta-k">实测异构硬件平台</td><td class="meta-v">CPU：AMD Ryzen 9 7945HX（Zen 4，16 核 / 32 线程，双 CCD，64 MiB L3，AVX-512）<br>GPU：NVIDIA GeForce RTX 4060 Laptop（Ada Lovelace <code>sm_89</code>，24 SM，32 MiB L2，8 GiB GDDR6）</td></tr>
         <tr><td class="meta-k">软件与工具链</td><td class="meta-v">WSL2 Ubuntu 24.04.2 LTS · Python 3.12.16 · PyTorch 2.13.0+cu126 · CUDA 12.6.85 · vesin-torch</td></tr>
         <tr><td class="meta-k">完成方式与日期</td><td class="meta-v">1 人独立完成（个人贡献系数 1.0） · 2026 年 12 月</td></tr>
@@ -399,7 +399,7 @@
 
 <h2>1.2 统一测试基线、数据集与方法学规范</h2>
 <p>
-  为确保“相对自身基线的公平横向对比”（评分标准核心要求），所有实验均锁定同一上游基线提交 <code>9ae748f204e05bc5c7336667c441e8724e4c70a7</code>，并遵循严格的可复现协议：
+  为确保“相对自身基线的公平横向对比”（评分标准核心要求），所有实验均锁定同一上游基线提交 <code>9ae748f200b718681475da38aea924f68ffd03ab</code>，并遵循严格的可复现协议：
 </p>
 <ul>
   <li><strong>标准物理体系与数据溯源</strong>：采用 DeePMD-kit 官方自带液态水 AIMD 数据集（<code>examples/water/data/</code>，LGPL-3.0 协议，PBE-DFT 级别，每帧 192 原子 [64 O + 128 H]，<code>rcut=6.0 Å</code>，<code>sel=[46, 92]</code>）。使用 <code>data_0..data_2</code> 训练 1,500 步得到统一权重（FP64 / Mixed / FP32 及 <code>pt_expt</code> <code>.pt2</code>），在独立测试集 <code>data_3</code>（40 帧）上评估能量与力 RMSE；通过沿晶胞三轴复制构建 1<sup>3</sup>（192）、2<sup>3</sup>（1,536）、3<sup>3</sup>（5,184）、4<sup>3</sup>（12,288）、5<sup>3</sup>（24,000）原子周期超胞用于扩展性测试（完整溯源见 <code>data-provenance/SOURCES.md</code>）。</li>
@@ -823,7 +823,7 @@
       <li><code>perf/nlist-distinguish-types-gather</code> (<code>c760a10a</code>) — <strong>PR #1（最高合入优先级）</strong>：核心 10 行×4 后端，20.4× 加速、17.8× 省显存。</li>
       <li><code>perf/vesin-deduplicate-ghosts</code> (<code>05f6c043</code>) — <strong>PR #2（审稿极快）</strong>：单文件 + 3 新单测，17.2× 幽灵去重，<code>.pt2</code> 提速 6.98×。</li>
       <li><code>perf/tabulate-cpu-gpu-kernels</code> (<code>9530d8cb</code>) — <strong>PR #3（C++/CUDA 深度核优化）</strong>：28/28 核全加速零回退，5 套 GTest 全绿。</li>
-      <li><code>course-project</code> (<code>6af75d09</code>) — 合并上述三分支并内置 <code>course_project/{README.md, run_tests.sh, reproduce.sh}</code>。</li>
+      <li><code>course-project</code> (<code>75ec1ef6</code>) — 合并上述三分支并内置 <code>course_project/{README.md, run_tests.sh, reproduce.sh}</code>。</li>
     </ul>
   </div>
   <div class="callout teal" style="padding: 6pt 9pt; margin: 4pt 0;">
