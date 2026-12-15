@@ -11,15 +11,15 @@
 
 ## PR #1（最高优先级）：Eliminate $O(N_{\text{loc}} \cdot N_{\text{all}})$ `atype` tiling in `nlist_distinguish_types`
 
-- **分支**：[`perf/nlist-distinguish-types-gather`](https://github.com/ygbtft/deepmd-kit/tree/perf/nlist-distinguish-types-gather)（commit `c760a10a`）
-- **状态**：已推送至 Fork [`ygbtft/deepmd-kit`](https://github.com/ygbtft/deepmd-kit)，代码、单测、Lint、基准全部就绪 → [点击直达发起 PR #1](https://github.com/deepmodeling/deepmd-kit/compare/master...ygbtft:deepmd-kit:perf/nlist-distinguish-types-gather)
+- **上游 PR**：[**#6243**](https://github.com/deepmodeling/deepmd-kit/pull/6243)
+- **分支**：[`perf/nlist-distinguish-types-gather`](https://github.com/ygbtft/deepmd-kit/tree/perf/nlist-distinguish-types-gather)（最新 commit `13ab154c`）
+- **状态**：已提交至上游并已落实 `@OutisLi` / `@njzjz-bot` 全部 Review 修改（共享非对称 `sel=[3,1,2]` fixture、确定性 `tracemalloc`/CUDA 峰值/防 `tile` 守卫、补齐 Paddle 静态导出与 `jax2tf` 动态 tracing 单测）
 - **PR Title**：
   ```text
   perf(nlist): eliminate O(nloc * nall) atype tiling in nlist_distinguish_types
   ```
 - **PR Body（可直接复制到 GitHub PR 描述栏）**：
 
-```markdown
 ## Summary
 `nlist_distinguish_types` currently expands `atype` from `[nframes, nall]` to `[nframes, nloc, nall]` via `tile` before gathering neighbor types:
 
@@ -61,8 +61,9 @@ tmp_atype = torch.gather(
 
 ## PR #2（高性价比、审稿极快）：Deduplicate periodic `(j, shift)` ghost atoms in `VesinNeighborList`
 
-- **分支**：[`perf/vesin-deduplicate-ghosts`](https://github.com/ygbtft/deepmd-kit/tree/perf/vesin-deduplicate-ghosts)（commit `05f6c043`）
-- **状态**：已推送至 Fork [`ygbtft/deepmd-kit`](https://github.com/ygbtft/deepmd-kit)，代码、单测、Lint、基准全部就绪 → [点击直达发起 PR #2](https://github.com/deepmodeling/deepmd-kit/compare/master...ygbtft:deepmd-kit:perf/vesin-deduplicate-ghosts)
+- **上游 PR**：[**#6244**](https://github.com/deepmodeling/deepmd-kit/pull/6244)
+- **分支**：[`perf/vesin-deduplicate-ghosts`](https://github.com/ygbtft/deepmd-kit/tree/perf/vesin-deduplicate-ghosts)（最新 commit `638bc09d`）
+- **状态**：已提交至上游并已落实 `@OutisLi` / `@njzjz-bot` 全部 Review 修改（合并 `counts.max()` 与 `ghost_s.abs().max()` 为单次 D2H 同步、移除测试专用 `shift_bias` 参数、补齐空输入防护并完成同模型稳态拆解对比）
 - **PR Title**：
   ```text
   perf(pt-expt): deduplicate periodic (j, shift) ghost atoms in VesinNeighborList
@@ -97,8 +98,9 @@ This PR adds `_deduplicate_ghosts(ghost_j, ghost_s, nloc)`:
 
 ## PR #3（核心 C++/CUDA 算子深度优化）：Optimize `tabulate_fusion_se_a` CPU SIMD & CUDA kernels
 
-- **分支**：[`perf/tabulate-cpu-gpu-kernels`](https://github.com/ygbtft/deepmd-kit/tree/perf/tabulate-cpu-gpu-kernels)（commit `9530d8cb`）
-- **状态**：已推送至 Fork [`ygbtft/deepmd-kit`](https://github.com/ygbtft/deepmd-kit)，5 套 C++ GoogleTest（CPU+CUDA）+ 65 项 Python 测试 + 28/28 核函数基准全过 → [点击直达发起 PR #3](https://github.com/deepmodeling/deepmd-kit/compare/master...ygbtft:deepmd-kit:perf/tabulate-cpu-gpu-kernels)
+- **上游 PR**：[**#6245**](https://github.com/deepmodeling/deepmd-kit/pull/6245)
+- **分支**：[`perf/tabulate-cpu-gpu-kernels`](https://github.com/ygbtft/deepmd-kit/tree/perf/tabulate-cpu-gpu-kernels)（最新 commit `6e335de8`）
+- **状态**：已提交至上游并已落实 `@njzjz-bot` & CodeRabbit 全部 Review 修改（MSVC `DEEPMD_RESTRICT`、`nloc<=0` 防护、`int_64 em_base`、CPU SIMD Horner 与折叠邻居/下尾缩放顺序、FP32 独立加权 Horner 导数，以及 5 项新增 C++/CUDA GoogleTest 覆盖）
 - **PR Title**：
   ```text
   perf(tabulate): optimize se_a CPU SIMD tiling and GPU Horner/zero-delta kernels
