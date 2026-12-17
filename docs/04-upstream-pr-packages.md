@@ -12,8 +12,8 @@
 ## PR #1（最高优先级）：Eliminate $O(N_{\text{loc}} \cdot N_{\text{all}})$ `atype` tiling in `nlist_distinguish_types`
 
 - **上游 PR**：[**#6243**](https://github.com/deepmodeling/deepmd-kit/pull/6243)
-- **分支**：[`perf/nlist-distinguish-types-gather`](https://github.com/ygbtft/deepmd-kit/tree/perf/nlist-distinguish-types-gather)（最新 commit `13ab154c`）
-- **状态**：已提交至上游并已落实 `@OutisLi` / `@njzjz-bot` 全部 Review 修改（共享非对称 `sel=[3,1,2]` fixture、确定性 `tracemalloc`/CUDA 峰值/防 `tile` 守卫、补齐 Paddle 静态导出与 `jax2tf` 动态 tracing 单测）
+- **分支**：[`perf/nlist-distinguish-types-gather`](https://github.com/ygbtft/deepmd-kit/tree/perf/nlist-distinguish-types-gather)（最新 commit `b8e4a0be`）
+- **状态**：**已获维护者 `@njzjz` & `@njzjz-bot` Approved**；已落实全部 Review 修改并修复 CodeQL `base_mem` 初始化告警（此前 58/59 CI 已通过，待新 commit CI 全绿合入）
 - **PR Title**：
   ```text
   perf(nlist): eliminate O(nloc * nall) atype tiling in nlist_distinguish_types
@@ -62,8 +62,8 @@ tmp_atype = torch.gather(
 ## PR #2（高性价比、审稿极快）：Deduplicate periodic `(j, shift)` ghost atoms in `VesinNeighborList`
 
 - **上游 PR**：[**#6244**](https://github.com/deepmodeling/deepmd-kit/pull/6244)
-- **分支**：[`perf/vesin-deduplicate-ghosts`](https://github.com/ygbtft/deepmd-kit/tree/perf/vesin-deduplicate-ghosts)（最新 commit `638bc09d`）
-- **状态**：已提交至上游并已落实 `@OutisLi` / `@njzjz-bot` 全部 Review 修改（合并 `counts.max()` 与 `ghost_s.abs().max()` 为单次 D2H 同步、移除测试专用 `shift_bias` 参数、补齐空输入防护并完成同模型稳态拆解对比）
+- **分支**：[`perf/vesin-deduplicate-ghosts`](https://github.com/ygbtft/deepmd-kit/tree/perf/vesin-deduplicate-ghosts)（最新 commit `40cc98a3`）
+- **状态**：**已获维护者 `@njzjz` & `@njzjz-bot` Approved（此前 CI 59/59 全绿）**；已响应 `@OutisLi` `[P2]` 完成默认 CPU `.pt2` 端到端配对基准，并新增 `_MIN_GHOSTS_FOR_DEDUP = 256` 阈值及对应单测（彻底消除 `low_dup_48` CPU 端到端微弱回退，保留致密水超胞 CPU **1.59×–1.76×** 端到端提速）
 - **PR Title**：
   ```text
   perf(pt-expt): deduplicate periodic (j, shift) ghost atoms in VesinNeighborList
@@ -99,8 +99,8 @@ This PR adds `_deduplicate_ghosts(ghost_j, ghost_s, nloc)`:
 ## PR #3（核心 C++/CUDA 算子深度优化）：Optimize `tabulate_fusion_se_a` CPU SIMD & CUDA kernels
 
 - **上游 PR**：[**#6245**](https://github.com/deepmodeling/deepmd-kit/pull/6245)
-- **分支**：[`perf/tabulate-cpu-gpu-kernels`](https://github.com/ygbtft/deepmd-kit/tree/perf/tabulate-cpu-gpu-kernels)（最新 commit `6e335de8`）
-- **状态**：已提交至上游并已落实 `@njzjz-bot` & CodeRabbit 全部 Review 修改（MSVC `DEEPMD_RESTRICT`、`nloc<=0` 防护、`int_64 em_base`、CPU SIMD Horner 与折叠邻居/下尾缩放顺序、FP32 独立加权 Horner 导数，以及 5 项新增 C++/CUDA GoogleTest 覆盖）
+- **分支**：[`perf/tabulate-cpu-gpu-kernels`](https://github.com/ygbtft/deepmd-kit/tree/perf/tabulate-cpu-gpu-kernels)（最新 commit `73b24320`）
+- **状态**：已落实 `@njzjz-bot` & CodeRabbit 全部 Review 修改，并为 `tabulate.cc` 全部 4 处 `#pragma omp simd` 补齐 `#if defined(_OPENMP) && _OPENMP >= 201307` MSVC OpenMP 2.0 编译守卫（43/43 C++ GTest + 33/33 pytest 全过，等待最终复审与 CI）
 - **PR Title**：
   ```text
   perf(tabulate): optimize se_a CPU SIMD tiling and GPU Horner/zero-delta kernels
