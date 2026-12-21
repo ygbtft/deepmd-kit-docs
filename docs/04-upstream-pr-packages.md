@@ -12,8 +12,8 @@
 ## PR #1（最高优先级）：Eliminate $O(N_{\text{loc}} \cdot N_{\text{all}})$ `atype` tiling in `nlist_distinguish_types`
 
 - **上游 PR**：[**#6243**](https://github.com/deepmodeling/deepmd-kit/pull/6243)
-- **分支**：[`perf/nlist-distinguish-types-gather`](https://github.com/ygbtft/deepmd-kit/tree/perf/nlist-distinguish-types-gather)（最新 commit `b8e4a0be`）
-- **状态**：**已获维护者 `@njzjz` & `@njzjz-bot` Approved**；已落实全部 Review 修改并修复 CodeQL `base_mem` 初始化告警（此前 58/59 CI 已通过，待新 commit CI 全绿合入）
+- **分支**：[`perf/nlist-distinguish-types-gather`](https://github.com/ygbtft/deepmd-kit/tree/perf/nlist-distinguish-types-gather)（合入 commit `21eebcd8`）
+- **状态**：🏆 **已正式 MERGED 合入上游 `deepmodeling/deepmd-kit` 主分支 `master`！**（2026-12-20 16:43 CST 由 `@OutisLi` 批准并合并；此前已获 `@njzjz`、`@njzjz-bot`、`@OutisLi` 三方 Approved 及 59/59 GitHub Actions CI 全绿）
 - **PR Title**：
   ```text
   perf(nlist): eliminate O(nloc * nall) atype tiling in nlist_distinguish_types
@@ -62,8 +62,8 @@ tmp_atype = torch.gather(
 ## PR #2（高性价比、审稿极快）：Deduplicate periodic `(j, shift)` ghost atoms in `VesinNeighborList`
 
 - **上游 PR**：[**#6244**](https://github.com/deepmodeling/deepmd-kit/pull/6244)
-- **分支**：[`perf/vesin-deduplicate-ghosts`](https://github.com/ygbtft/deepmd-kit/tree/perf/vesin-deduplicate-ghosts)（最新 commit `40cc98a3`）
-- **状态**：**已获维护者 `@njzjz` & `@njzjz-bot` Approved（此前 CI 59/59 全绿）**；已响应 `@OutisLi` `[P2]` 完成默认 CPU `.pt2` 端到端配对基准，并新增 `_MIN_GHOSTS_FOR_DEDUP = 256` 阈值及对应单测（彻底消除 `low_dup_48` CPU 端到端微弱回退，保留致密水超胞 CPU **1.59×–1.76×** 端到端提速）
+- **分支**：[`perf/vesin-deduplicate-ghosts`](https://github.com/ygbtft/deepmd-kit/tree/perf/vesin-deduplicate-ghosts)（最新 commit `235f4a30`）
+- **状态**：**已获维护者 `@njzjz` & `@njzjz-bot` 双 Approved**；最新提交 `235f4a30` 响应 `@OutisLi` `[P2]` 收窄 CPU 门控为 `nghost < 256 or (device.type == 'cpu' and nghost <= nloc)` 并补齐 128 零重复双原子单测（彻底消除轻量 eager `se_r` +0.116 ms 回退，1,024 原子 17.8× 局部重用反例放过差值 <1.1%，致密水体系隔离 `#6243` 后仍保持 1.10×–5.69× CPU 加速）
 - **PR Title**：
   ```text
   perf(pt-expt): deduplicate periodic (j, shift) ghost atoms in VesinNeighborList
@@ -100,7 +100,7 @@ This PR adds `_deduplicate_ghosts(ghost_j, ghost_s, nloc)`:
 
 - **上游 PR**：[**#6245**](https://github.com/deepmodeling/deepmd-kit/pull/6245)
 - **分支**：[`perf/tabulate-cpu-gpu-kernels`](https://github.com/ygbtft/deepmd-kit/tree/perf/tabulate-cpu-gpu-kernels)（最新 commit `73b24320`）
-- **状态**：已落实 `@njzjz-bot` & CodeRabbit 全部 Review 修改，并为 `tabulate.cc` 全部 4 处 `#pragma omp simd` 补齐 `#if defined(_OPENMP) && _OPENMP >= 201307` MSVC OpenMP 2.0 编译守卫（43/43 C++ GTest + 33/33 pytest 全过，等待最终复审与 CI）
+- **状态**：🎉 **已获维护者 `@njzjz` & `@njzjz-bot` 双 Approved，59/59 全量 GitHub Actions CI 全绿（`Mergeable=True clean`，含 Windows MSVC 与 CUDA 编译测试），无任何 Request Changes，随时可合入！**
 - **PR Title**：
   ```text
   perf(tabulate): optimize se_a CPU SIMD tiling and GPU Horner/zero-delta kernels

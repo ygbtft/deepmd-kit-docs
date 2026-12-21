@@ -31,10 +31,10 @@
 
 | 分支名称 | Commit SHA | 上游 PR 链接与定位摘要 | 自动化测试 |
 | :--- | :--- | :--- | :--- |
-| [**`perf/nlist-distinguish-types-gather`**](https://github.com/ygbtft/deepmd-kit/tree/perf/nlist-distinguish-types-gather) | `b8e4a0be` | [**PR #6243**](https://github.com/deepmodeling/deepmd-kit/pull/6243)（**已获 `@njzjz` & `@njzjz-bot` Approved**）：全四后端 (`pt`/`dpmodel`/`pd`/`jax`) 将 $O(N_{\text{loc}}\cdot N_{\text{all}})$ `tile` 显存炸弹重构为 $O(N_{\text{loc}}\cdot N_{\text{nei}})$ 展平 2D gather（5,184 at **20.41×** 提速、**17.79×** 降显存）；已完成全部 Review 修改并修复 CodeQL `base_mem` 告警 | `pytest`: 全过（含 `tracemalloc`/CUDA 峰值、`torch.jit.script`、Paddle 静态导出、`jax2tf` 动态图）· `ruff` 0 告警 · CI 58/59 + CodeQL 已修复 |
-| [**`perf/vesin-deduplicate-ghosts`**](https://github.com/ygbtft/deepmd-kit/tree/perf/vesin-deduplicate-ghosts) | `40cc98a3` | [**PR #6244**](https://github.com/deepmodeling/deepmd-kit/pull/6244)（**已获 `@njzjz` & `@njzjz-bot` Approved，CI 59/59 全绿**）：`VesinNeighborList` 63-bit 1D 位打包键 + 单次 D2H 同步去重周期幽灵 `(j, s)`，并按 `@OutisLi` `[P2]` 意见增加 `_MIN_GHOSTS_FOR_DEDUP = 256` 阈值（消除 `low_dup_48` CPU 端到端微弱回退，保留 `water_1536` CPU **1.59×–1.76×** 端到端提速） | `pytest`: **122 passed** (CUDA + CPU，覆盖 9 类模型、阈值守卫与能量/力/维里) · `ruff` 0 告警 |
-| [**`perf/tabulate-cpu-gpu-kernels`**](https://github.com/ygbtft/deepmd-kit/tree/perf/tabulate-cpu-gpu-kernels) | `73b24320` | [**PR #6245**](https://github.com/deepmodeling/deepmd-kit/pull/6245)（C++/CUDA 深度微架构优化）：CPU 便携式 `DEEPMD_RESTRICT` + OpenMP 4.0+ `_OPENMP >= 201307` MSVC 守卫 + 零外推跳过 + OpenMP 首触并行清零 + `V=4/8` 64B 对齐 Horner SoA 分块；GPU 零外推快路径 + FP64 Horner-Briot-Ruffini 9-FMA + Warp `__ballot_sync` 哨兵扫描（28/28 核全加速零回退） | **5 套 C++ GoogleTest (43/43, CPU+CUDA) 100% PASS** + **65 项 Python pytest 100% PASS** + `_OPENMP=200203` 零 `omp simd` 验证 |
-| [**`course-project`**](https://github.com/ygbtft/deepmd-kit/tree/course-project) | `519abb1b` | 零冲突合并上述 3 个分支（含全部审稿与 CI 卡点修复），并内置 `course_project/{README.md, run_tests.sh, reproduce.sh}` 一键验证与复现套件 | 全套合并零冲突、`run_tests.sh` 实跑全绿 |
+| [**`perf/nlist-distinguish-types-gather`**](https://github.com/ygbtft/deepmd-kit/tree/perf/nlist-distinguish-types-gather) | `21eebcd8` | 🏆 [**PR #6243**](https://github.com/deepmodeling/deepmd-kit/pull/6243)（**已正式 MERGED 合入上游 `master`！** 2026-12-20 by `@OutisLi`，**59/59 CI 全绿**）：全四后端 (`pt`/`dpmodel`/`pd`/`jax`) 将 $O(N_{\text{loc}}\cdot N_{\text{all}})$ `tile` 显存炸弹重构为 $O(N_{\text{loc}}\cdot N_{\text{nei}})$ 展平 2D gather（5,184 at **20.41×** 提速、**17.79×** 降显存） | `pytest` + `ruff` 全绿；四后端共享用例与隔离守卫；**59/59 GitHub Actions CI 全绿并已合入主干** |
+| [**`perf/vesin-deduplicate-ghosts`**](https://github.com/ygbtft/deepmd-kit/tree/perf/vesin-deduplicate-ghosts) | `235f4a30` | [**PR #6244**](https://github.com/deepmodeling/deepmd-kit/pull/6244)（**已获 `@njzjz` & `@njzjz-bot` 双 Approved**）：`VesinNeighborList` 63-bit 1D 位打包键 + 单次 D2H 同步去重周期幽灵 `(j, s)`，并按 `@OutisLi` 意见收窄 CPU 门控（`nghost < 256` 或 `nghost <= nloc`），彻底消除 128 零重复双原子回退，致密水体系保持 **3.5×–5.7×**（CPU eager）/ **6.98×**（`.pt2`）提速 | `pytest`: **123 passed (CUDA) + 60 passed (CPU)** · `ruff` 0 告警 |
+| [**`perf/tabulate-cpu-gpu-kernels`**](https://github.com/ygbtft/deepmd-kit/tree/perf/tabulate-cpu-gpu-kernels) | `73b24320` | 🎉 [**PR #6245**](https://github.com/deepmodeling/deepmd-kit/pull/6245)（**已获 `@njzjz` & `@njzjz-bot` 双 Approved，59/59 CI 全绿 `clean`！**）：CPU 便携式 `DEEPMD_RESTRICT` + OpenMP 4.0+ `_OPENMP >= 201307` MSVC 守卫 + 零外推跳过 + 首触并行清零 + `V=4/8` 64B 对齐 SoA SIMD；GPU 零外推 + FP64 Horner-Briot-Ruffini 9-FMA + Warp `__ballot_sync` 哨兵扫描（28/28 核零回退） | **5 套 C++ GTest (43/43) + 65 项 pytest 全过** · **59/59 GitHub Actions CI 全绿（含 Windows MSVC + CUDA）** |
+| [**`course-project`**](https://github.com/ygbtft/deepmd-kit/tree/course-project) | `a1c3ae8e` | 零冲突合并上述 3 个最新分支（含全部审稿与 CI 卡点修复），并内置 `course_project/{README.md, run_tests.sh, reproduce.sh}` 一键验证与复现套件 | 全套合并零冲突、`run_tests.sh` 实跑全绿 |
 
 > 三份可直接复制到 GitHub 的完整 PR 标题、正文、实测数据表与推送记录见 [docs/04-upstream-pr-packages.md](docs/04-upstream-pr-packages.md)。
 
@@ -66,15 +66,18 @@ deepmd-kit-docs/
 │   └── build_defense_pptx.py                  # 全自动生成 12 页 16:9 宽屏答辩演示文稿 (含演讲者备注)
 ├── logs/                                      # 13 份完整实测原始日志（与报告和图表数据 1:1 严格对应）
 ├── figures/
-│   ├── fig01_dual_roofline.png                # 图 1: CPU+GPU 多级带宽悬崖扫描与异构 Roofline 性能模型
-│   ├── fig02_cpu_scaling_affinity.png         # 图 2: CPU 多核/双CCD/亲和性/SMT 扩展与 Zen 4 SIMD 消融
-│   ├── fig03_kernel_opt2_ablation.png         # 图 3: Branch 2 28 核函数全覆盖零回退消融与 GPU v1→v3 演进
-│   ├── fig04_supercell_scaling_vram.png       # 图 4: 192→24,000 原子扩展曲线、8 GB 显存突破与 Opt3 去重倍率
-│   ├── fig05_optimization_ladder_profiler.png # 图 5: 六阶段 592.1× 优化阶梯与 5,184 at torch.profiler 对照
-│   └── fig06_precision_accuracy_pareto.png    # 图 6: 数值精度–吞吐帕累托前沿与压缩步长 L2 驻留敏感性
+│   ├── fig00_system_architecture_dataflow.png # 图 1: 系统结构与三层正交源码优化数据流总览图
+│   ├── fig01_dual_roofline.png                # 图 2: CPU+GPU 多级带宽悬崖扫描与异构 Roofline 性能模型
+│   ├── fig02_cpu_scaling_affinity.png         # 图 3: CPU 多核/双CCD/亲和性/SMT 扩展与 Zen 4 SIMD 消融
+│   ├── fig03_kernel_opt2_ablation.png         # 图 4: Branch 2 28 核函数全覆盖零回退消融与 GPU v1→v3 演进
+│   ├── fig04_supercell_scaling_vram.png       # 图 5: 192→24,000 原子扩展曲线、8 GB 显存突破与 Opt3 去重倍率
+│   ├── fig05_optimization_ladder_profiler.png # 图 6: 六阶段 592.1× 优化阶梯与 5,184 at torch.profiler 对照
+│   └── fig06_precision_accuracy_pareto.png    # 图 7: 数值精度–吞吐帕累托前沿与压缩步长 L2 驻留敏感性
 ├── report/
-│   ├── DeePMD_Arch_Opt_Report.html            # 项目报告排版源码（纯 HTML/CSS）
-│   └── DeePMD_Arch_Opt_Report.pdf             # 最终交付：8 页 A4 论文级项目报告 PDF（零孤行、嵌入式 300-DPI 图）
+│   ├── DeePMD_课程项目报告.docx               # 最终交付（官方模板 Word 源稿，六章固定结构，含全部 7 张 300-DPI 图）
+│   ├── DeePMD_课程项目报告.pdf                # 最终交付（官方模板导出 PDF 附件，与 Word 像素一致）
+│   ├── DeePMD_Arch_Opt_Report.html            # 学术长版排版源码（HTML/CSS）
+│   └── DeePMD_Arch_Opt_Report.pdf             # 学术长版 PDF 参考稿
 └── slides/
     └── DeePMD_Arch_Opt_Defense.pptx           # 最终交付：12 页 16:9 宽屏答辩 PPTX（含全部演讲者备注）
 ```
